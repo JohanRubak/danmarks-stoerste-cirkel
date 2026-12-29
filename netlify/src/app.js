@@ -9,7 +9,9 @@ import pictures from '../../strava/picture.js';
 const env = process.env;
 export const PUBLIC = (env.PUBLIC_URL || env.URL || '').replace(/\/$/, ''); // Netlify sets URL to the main address of the site
 export const pass = () => createHmac('sha256', env.STRAVA_CLIENT_SECRET).update('work').digest('hex');
-export const ready = () => !!(env.STRAVA_CLIENT_ID && env.STRAVA_CLIENT_SECRET);
+// Only the main branch may touch Strava. On dev and in previews netlify/build.mjs sets this to false.
+export const LIVE = __LIVE__;
+export const ready = () => LIVE && !!(env.STRAVA_CLIENT_ID && env.STRAVA_CLIENT_SECRET);
 export function app() {
   const blobs = getStore({ name: 'cirkelator', consistency: 'strong' });
   const store = {

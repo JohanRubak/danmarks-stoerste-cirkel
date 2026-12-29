@@ -3,14 +3,20 @@
 Hjemmesiden for cykelløbet, ruteværktøjet Cirkelator og den automatiske Strava-tekst.
 Siden ligger på https://danmarksstoerstecirkel.dk.
 
+## De to grene
+
+- **`main`** er den rigtige side. Netlify lægger den på danmarksstoerstecirkel.dk, hver gang den ændres.
+- **`dev`** er der, hvor vi arbejder. Den har sin egen prøveadresse: https://dev--danmarksstoerstecirkel.netlify.app
+
 ## Sådan ændrer du noget
 
-1. Lav en ny gren (branch) ud fra `main`, og ret i filerne. Det kan gøres direkte på github.com med blyanten øverst på en fil. Vælg "Create a new branch", når du gemmer.
-2. Opret en pull request. Netlify laver en prøveudgave af siden og skriver linket i pull requesten.
-3. Se prøveudgaven igennem, også på telefonen. Bed gerne en af de andre om at kigge med.
-4. Tryk "Merge". Få minutter senere er ændringen på den rigtige side.
+1. Vælg grenen `dev`, og ret i filerne. Det kan gøres direkte på github.com med blyanten øverst på en fil.
+2. Gem ("Commit changes"). Lidt efter kan du se ændringen på prøveadressen. Tjek den også på telefonen.
+3. Når det skal på den rigtige side: lav en pull request fra `dev` til `main`, lad gerne en af de andre kigge, og tryk "Merge". Vælg "Create a merge commit", ikke "Squash", og slet ikke `dev` bagefter.
 
-**Saml ændringerne, før du merger.** Netlifys gratis plan giver 300 point om måneden, og hver opdatering af den rigtige side koster 15. Er pointene brugt, lukker siden ned resten af måneden. Prøveudgaver er gratis.
+Strava-forbindelsen er slået fra på prøveadressen, så den ikke kan røre folks rigtige forbindelser.
+
+**Saml ændringerne, før I merger til `main`.** Netlifys gratis plan giver 300 point om måneden, og hver opdatering af den rigtige side koster 15. Er pointene brugt, lukker siden ned resten af måneden. Opdateringer af `dev` er gratis, men besøg på siden bruger også point.
 
 ## Hvor er hvad?
 
