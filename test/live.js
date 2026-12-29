@@ -1,0 +1,7 @@
+// Real routes from the public router. Usage: node test/live.js
+const C=require('../site/cirkelator/core.js'),fs=require('fs');const CONFIG=new Function(fs.readFileSync(__dirname+'/../site/cirkelator/config.js','utf8')+';return CONFIG')();
+const cases=[['Aarhus bike 30',[10.2039,56.1629],30,'bike'],['Aarhus road 120',[10.2039,56.1629],120,'road'],['København run 8',[12.5683,55.6761],8,'run'],['Silkeborg gravel 60',[9.5451,56.1697],60,'gravel'],['Møns hike 15',[12.53,54.97],15,'hike'],['Lillehammer xc 20',[10.50,61.13],20,'xc'],['Chamonix back 15',[6.87,45.923],15,'back'],['Ringsted road 300',[11.79,55.44],300,'road'],['Skagen bike 40',[10.583,57.72],40,'bike']];
+const only=process.argv[2];(async()=>{for(const[n,s,km,sp]of cases){if(!n.match(only||'.'))continue;let calls=0,waits='',t=Date.now();const c=CONFIG.sports[sp];
+const R=C.makeRouter(CONFIG.routers.slice(+process.argv[3]||0),e=>waits='switched: '+e.message.trim());const route=p=>{calls++;return R(c,p)};
+try{const r=await C.plan({start:s,metres:km*1000,bearing:250,auto:true,route,stop:(x=1)=>Date.now()-t>45000*x});console.log(n,'→',(r.length/1000).toFixed(1),'km',(r.score*100).toFixed(1)+'%','π',r.pi.toFixed(2),'climb',r.climb,'dropped',r.dropped,'calls',calls,waits,((Date.now()-t)/1000).toFixed(1)+'s')}catch(e){console.log(n,'FAIL',e.code,e.message,calls,waits,((Date.now()-t)/1000).toFixed(1)+'s')}
+await new Promise(r=>setTimeout(r,1500))}})();

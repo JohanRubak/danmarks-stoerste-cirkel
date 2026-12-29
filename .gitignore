@@ -1,0 +1,8 @@
+node_modules/
+netlify/functions/
+.netlify/
+my-data/
+.env
+.env.*
+*.log
+.DS_Store

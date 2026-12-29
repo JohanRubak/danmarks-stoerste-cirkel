@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>Cirkelator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Vælg et sted og en længde. Få en cirkelrund rute til cykel, løb, vandring eller ski, klar til Strava og Garmin.">
+<meta property="og:title" content="Cirkelator">
+<meta property="og:description" content="Vælg et sted og en længde. Få en cirkel.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2313222e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23c8102e' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div id="top">
+  <h1>Cirkelator</h1>
+  <header><p id="race"></p><button id="lang" type="button"></button></header>
+</div>
+<section id="panel">
+  <p id="lead" data-t="lead"></p>
+  <div class="tabs" role="tablist">
+    <button id="tab-make" role="tab" type="button" aria-selected="true" data-t="tabMake"></button>
+    <button id="tab-score" role="tab" type="button" aria-selected="false" data-t="tabScore"></button>
+    <button id="tab-mine" role="tab" type="button" aria-selected="false" data-t="tabMine"></button>
+  </div>
+
+  <form id="make">
+    <label for="q" data-t="where"></label>
+    <div class="row"><input id="q" type="search" autocomplete="off" enterkeyhint="search"><button id="find" type="button" data-t="find"></button><button id="here" type="button" data-t="here"></button></div>
+    <ul id="hits" hidden></ul>
+    <p class="hint" data-t="tapMap"></p>
+
+    <fieldset><legend data-t="sport"></legend><div id="sports"></div></fieldset>
+
+    <div class="size">
+      <label for="km"><span data-t="length"></span><div><input id="km" type="number" inputmode="decimal" min="1" max="5000" step="any" required>km</div></label>
+      <label for="dia"><span data-t="diameter"></span><div><input id="dia" type="number" inputmode="decimal" min="0.2" max="1300" step="any">km</div></label>
+    </div>
+    <input id="kmr" type="range" min="0" max="100" step="any">
+    <p id="far" class="hint"></p>
+    <button id="go" class="big" data-t="go"></button>
+  </form>
+
+  <div id="check" hidden>
+    <label id="drop" for="file"><strong data-t="drop"></strong><span data-t="dropSub"></span><input id="file" type="file" accept=".gpx,.tcx,application/gpx+xml,application/xml,text/xml,application/octet-stream"></label>
+    <p class="hint" data-t="private"></p>
+  </div>
+
+  <div id="mine" hidden>
+    <p data-t="mineInfo"></p>
+    <div class="con"><h2></h2><p></p><p class="go"></p></div>
+  </div>
+
+  <p id="msg" role="status" aria-live="polite"></p>
+  <button id="stop" type="button" hidden data-t="enough"></button>
+
+  <section id="result" hidden>
+    <div id="score"><output id="pct"></output><p id="verdict"></p></div>
+    <dl id="facts"></dl>
+    <p id="warn" class="hint"></p>
+    <div id="routeButtons" class="row"><button id="gpx" class="big" type="button" data-t="gpx"></button><button id="share" type="button" data-t="share"></button></div>
+    <h2 id="capHead"></h2>
+    <textarea id="cap" rows="10"></textarea>
+    <div class="row"><button id="copy" type="button" data-t="copy"></button><button id="again" type="button" data-t="again"></button><button id="pic" type="button" data-t="pic"></button></div>
+    <div id="connect" class="con"><h2></h2><p></p><p class="go"></p></div>
+    <details id="howto"><summary data-t="howTitle"></summary><ul id="how"></ul></details>
+  </section>
+
+  <footer><p data-t="scoreInfo"></p><p data-t="safety"></p><p data-t="privacy"></p></footer>
+</section>
+<div id="map" aria-label="Map"></div>
+</main>
+<dialog id="ask" aria-labelledby="askHead"><form method="dialog"><h2 id="askHead" data-t="askHead"></h2><p id="askText"></p><div class="row"><button value="no" autofocus data-t="askNo"></button><button value="yes" class="big" data-t="askYes"></button></div></form></dialog>
+<script src="config.js"></script>
+<script src="maplibre-gl.js"></script>
+<script src="core.js"></script>
+<script src="scout.js"></script>
+<script src="tour.js"></script>
+<script src="text.js"></script>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

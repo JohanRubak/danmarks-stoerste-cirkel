@@ -1,0 +1,12 @@
+{
+  "name": "danmarks-stoerste-cirkel",
+  "private": true,
+  "scripts": {
+    "build": "node netlify/build.mjs",
+    "test": "node --test test/core.test.js test/scout.test.js test/tour.test.js test/strava.test.js test/local.test.js"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.15",
+    "esbuild": "0.28.2"
+  }
+}

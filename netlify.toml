@@ -1,0 +1,10 @@
+# Netlify læser denne fil ved hvert push. Nøgler og adgangskoder står kun i Netlifys indstillinger, aldrig her.
+[build]
+  command = "npm run build"
+  publish = "site"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"

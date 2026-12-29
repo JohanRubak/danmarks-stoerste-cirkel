@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danmarks største cirkel</title>
+<meta name="description" content="Et cykelløb rundt i Danmarks største cirkel. Start og mål i Aarhus, 25.–26. september 2027.">
+<meta property="og:title" content="Danmarks største cirkel">
+<meta property="og:description" content="Et cykelløb rundt i Danmarks største cirkel. Aarhus, 25.–26. september 2027.">
+<meta property="og:url" content="https://danmarksstoerstecirkel.dk/">
+<meta property="og:image" content="https://danmarksstoerstecirkel.dk/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23C8102E'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#signup" data-t="skip">Gå til tilmelding</a>
+
+<header class="hero" id="top">
+  <svg class="map" id="hero-map" viewBox="-470 -470 940 940" role="img" aria-label="Kort over løbets rute, næsten en perfekt cirkel gennem Jylland"></svg>
+  <nav class="bar" aria-label="Menu">
+    <span class="links">
+      <a href="#race" data-t="nav.race">Løbet</a>
+      <a href="#route" data-t="nav.route">Ruten</a>
+      <a href="#know" data-t="nav.know">Praktisk</a>
+      <a class="maker-link" href="#train">Cirkelator</a>
+      <a href="#signup" data-t="nav.signup">Tilmeld</a>
+    </span>
+    <button type="button" id="lang"></button>
+  </nav>
+  <h1>Danmarks<br>største<br>cirkel</h1>
+  <p class="where"><span data-t="hero.what">Et cykelløb rundt i Danmarks største cirkel</span></p>
+  <div class="when">
+    <p data-t="hero.when">25.–26. september 2027<br>Aarhus til Aarhus</p>
+    <a class="btn" id="cta" href="#signup" data-t="hero.cta">Tilmeld dig</a>
+  </div>
+</header>
+
+<main>
+<section id="race" class="band">
+  <h2 data-t="race.h">Første hold rundt vinder</h2>
+  <p class="lead" data-t="race.lead">Start i Aarhus, kør cirklen rundt, og slut i Aarhus. I kan gøre det på to måder.</p>
+  <div class="modes">
+    <article>
+      <svg viewBox="-120 -120 240 240" id="mode-full" aria-hidden="true"></svg>
+      <h3 data-t="full.h">Hele cirklen</h3>
+      <p data-t="full.p">Holdet kører hele vejen rundt sammen. Alle <b class="km"></b> km.</p>
+    </article>
+    <article>
+      <svg viewBox="-120 -120 240 240" id="mode-relay" aria-hidden="true"></svg>
+      <h3 data-t="relay.h">Stafet</h3>
+      <p data-t="relay.p">Del cirklen mellem jer. Nogle af jer cykler, mens resten følger med i bil, og I bytter undervejs.</p>
+    </article>
+  </div>
+</section>
+
+<section id="route" class="band night">
+  <div class="split">
+    <div>
+      <h2 data-t="route.h">Så rund, som vejene tillader</h2>
+      <p class="lead" data-t="route.lead">Træk i skyderen for at køre rundt. Den røde cirkel er helt perfekt, og mærkerne på den viser hver femte kilometer af ruten.</p>
+      <dl class="stats">
+        <div><dd><span class="km"></span> km</dd><dt data-t="route.km">rundt</dt></div>
+        <div><dd id="s-circ"></dd><dt data-t="route.circ">cirkulær</dt></div>
+        <div><dd id="s-diam"></dd><dt data-t="route.diam">diameter</dt></div>
+        <div><dd id="s-climb"></dd><dt data-t="route.climb">stigning, cirka</dt></div>
+      </dl>
+      <div class="ride">
+        <p id="now" aria-live="off"><strong id="now-km"></strong><span id="now-text"></span></p>
+        <label for="pos" class="vh" data-t="route.pos">Position på ruten</label>
+        <svg id="profile" viewBox="0 0 1040 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <input type="range" id="pos" min="0" max="1040" value="0">
+        <label for="pace"><span data-t="route.pace">Jeres gennemsnitsfart</span> <b id="pace-out"></b></label>
+        <input type="range" id="pace" min="12" max="40" value="25">
+        <p id="total"></p>
+      </div>
+      <p class="note" data-t="route.note">Ruten kan stadig ændre sig lidt.</p>
+    </div>
+    <svg id="ring" viewBox="-490 -490 980 980" role="img" aria-label="Kort over ruten med byer og færger"></svg>
+  </div>
+  <div class="closer">
+    <h3 data-t="map.h">Se ruten tæt på</h3>
+    <p data-t="map.p">Zoom ind, og flyt kortet rundt. Tallene viser, hvor mange kilometer I har kørt.</p>
+    <div id="map" role="region" aria-label="Kort over ruten, som kan zoomes" data-label="map.label"><p id="map-text" role="status"></p></div>
+    <div class="take">
+      <div>
+        <h3 data-t="gpx.h">Tag ruten med</h3>
+        <p data-t="gpx.p">Ruten er foreløbig og ikke prøvekørt endnu.</p>
+      </div>
+      <div>
+        <p id="gpx" hidden><a class="btn" id="gpx-file" download data-t="gpx.btn">Hent ruten (GPX)</a></p>
+        <p id="gpx-off" class="note" hidden data-t="gpx.off">Ruten kan ikke hentes som GPX-fil fra denne side endnu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="train" class="band">
+  <div class="split">
+    <svg id="sizes" viewBox="0 0 570 570" role="img" aria-label="Fire ruter tegnet lige store: 5, 25 og 97 km fra Aarhus og løbet på 529 km. Jo længere rute, jo tættere følger den cirklen."></svg>
+    <div>
+      <h2 data-t="train.h">Jo større cirkel, jo rundere</h2>
+      <p class="lead" data-t="train.lead">Veje og stier knækker cirka lige meget, uanset hvor langt du skal. På en lille cirkel kan du se hvert eneste knæk. På en stor cirkel forsvinder de næsten.</p>
+      <p data-t="train.p">Her er fire ruter tegnet lige store. En omvej på 200 meter er en sjettedel af diameteren på den mindste. På løbsruten er den tyndere end stregen.</p>
+      <p data-t="train.p2">Vis, at du er den bedste blandt dine venner til at lave cirkler. Begynd med en lille og skæv en, læg den på Strava, og lav en større næste gang. Cirkelator finder ruten til cykel, løb, vandring eller ski.</p>
+      <a class="btn" id="maker" hidden data-t="train.btn">Åbn Cirkelator</a>
+      <p id="maker-off" class="note" hidden data-t="train.off">Cirkelator er ikke åben på denne side endnu.</p>
+    </div>
+  </div>
+</section>
+
+<section id="taste" class="band sea">
+  <div class="split">
+    <div>
+      <h2 data-t="taste.h">Få en forsmag i foråret</h2>
+      <p class="lead" data-t="taste.lead">En gang i foråret 2027 kører vi Sjællands største cirkel, og du kan være med. Datoen er ikke fastsat endnu.</p>
+      <p data-t="taste.p">Den er under halvt så lang som løbet, så den er måske mere overkommelig til en start. Turen begynder og slutter i Holbæk.</p>
+      <dl class="stats">
+        <div><dd id="t-km"></dd><dt data-t="route.km">rundt</dt></div>
+        <div><dd id="t-circ"></dd><dt data-t="route.circ">cirkulær</dt></div>
+      </dl>
+      <p id="taste-gpx" hidden><a class="btn" id="taste-file" download data-t="gpx.btn">Hent ruten (GPX)</a></p>
+    </div>
+    <svg id="taste-map" viewBox="-490 -490 980 980" role="img" data-label="taste.map" aria-label="Kort over Sjællands største cirkel fra Holbæk"></svg>
+  </div>
+</section>
+
+<section id="know" class="band pale">
+  <h2 data-t="know.h">Praktisk</h2>
+  <dl class="facts">
+    <div><dt data-t="know.date">Dato</dt><dd data-t="know.date.v">Lørdag den 25. og søndag den 26. september 2027</dd></div>
+    <div><dt data-t="know.start">Starttidspunkt</dt><dd id="start-time"></dd></div>
+    <div><dt data-t="know.place">Start og mål</dt><dd data-t="know.place.v">Aarhus. Vi melder det præcise sted ud senere.</dd></div>
+    <div><dt data-t="know.road">Underlag</dt><dd data-t="know.road.v">Mest asfalt og cirka 34 km grus og markvej. Vælg dæk, der kan klare det.</dd></div>
+    <div><dt data-t="know.ferry">Færger</dt><dd data-t="know.ferry.v">Cirklen krydser vand to steder, ved Udbyhøj og mellem Agger og Thyborøn. Ingen af færgerne sejler om natten, så de er en del af jeres plan for løbet.</dd></div>
+    <div><dt data-t="know.tba">Ikke besluttet endnu</dt><dd data-t="know.tba.v">Holdstørrelse og pris.</dd></div>
+  </dl>
+</section>
+
+<section id="signup" class="band sea">
+  <div class="split">
+    <div>
+      <div id="soon" hidden>
+        <h2 data-t="su.soon.h">Tilmeldingen åbner snart</h2>
+        <p class="lead" data-t="su.soon.p">Find jeres hold, vælg mellem hele cirklen og stafet, og hold den sidste weekend i september fri.</p>
+        <p data-t="su.soon.form">Formularen viser, hvad vi spørger om. Du kan ikke udfylde den endnu.</p>
+      </div>
+      <div id="open" hidden>
+        <h2 data-t="su.h">Tilmeld dig</h2>
+        <p class="lead" data-t="su.lead">Tilmeld dig selv, eller tilmeld hele holdet på én gang. Prisen er ikke besluttet endnu. Vi skriver til dig, før noget er bindende.</p>
+        <a class="btn" id="elsewhere" hidden data-t="su.go">Gå til formularen</a>
+      </div>
+      <h2 id="closed" hidden data-t="su.closed">Tilmeldingen er lukket</h2>
+      <p id="ask" hidden><span data-t="su.ask">Er du nysgerrig, eller har du spørgsmål? Skriv til os:</span> <span class="mail"></span></p>
+      <p id="preview" hidden data-t="su.preview">Det her er en forhåndsvisning. Formularen virker, når siden er online.</p>
+    </div>
+    <div>
+      <form name="team" id="form" method="post" action="/" data-netlify="true" netlify-honeypot="website" hidden>
+        <input type="hidden" name="form-name" value="team">
+        <p hidden><label>Lad stå tomt <input name="website" tabindex="-1" autocomplete="off"></label></p>
+        <fieldset>
+          <legend data-t="su.mode">Hvordan kører dit hold?</legend>
+          <label class="pick"><input type="radio" name="mode" value="Full circle" id="m1" checked><span data-t="full.h">Hele cirklen</span></label>
+          <label class="pick"><input type="radio" name="mode" value="Relay" id="m2"><span data-t="relay.h">Stafet</span></label>
+          <label class="pick"><input type="radio" name="mode" value="Not sure" id="m3"><span data-t="su.unsure">Ved ikke endnu</span></label>
+        </fieldset>
+        <label for="team" class="wide"><span data-t="su.team">Holdnavn</span><input id="team" name="team" required maxlength="80" aria-describedby="team-hint"><small id="team-hint" data-t="su.team.hint">Tilmelder I jer hver for sig, så skriv det præcis ens. Mangler du et hold, så skriv "mangler hold".</small></label>
+        <input type="hidden" name="signed_up_by" value="">
+        <div id="me">
+        <h3 class="wide" data-t="su.you">Dig</h3>
+        <label for="name"><span data-t="su.name">Navn</span><input id="name" name="name" autocomplete="name" required maxlength="100"></label>
+        <label for="email"><span data-t="su.email">E-mail</span><input id="email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
+        <label for="phone"><span data-t="su.phone">Telefon</span><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+45 12 34 56 78" required maxlength="30"></label>
+        <label for="country"><span data-t="su.country">Land</span><input id="country" name="country" autocomplete="country-name" required maxlength="60"></label>
+        <label for="club" class="wide"><span data-t="su.club">Klub (valgfrit)</span><input id="club" name="club" maxlength="100"></label>
+        <h3 class="wide" data-t="su.sos">Nødkontakt</h3>
+        <label for="sos-name"><span data-t="su.sos.name">Navn</span><input id="sos-name" name="emergency_name" autocomplete="off" required maxlength="100"></label>
+        <label for="sos-phone"><span data-t="su.sos.phone">Telefon</span><input id="sos-phone" name="emergency_phone" type="tel" autocomplete="off" placeholder="+45 12 34 56 78" required maxlength="30"></label>
+        <h3 class="wide" data-t="su.exp">Erfaring på cykel</h3>
+        <label for="longest"><span data-t="su.longest">Længste tur (km)</span><input id="longest" name="longest_ride_km" type="number" inputmode="numeric" min="0" max="5000" required></label>
+        <label for="speed"><span data-t="su.speed">Forventet gennemsnitsfart (km/t)</span><input id="speed" name="average_speed_kmh" type="number" inputmode="decimal" min="5" max="60" step="any" required></label>
+        <label for="ultra" class="wide"><span data-t="su.ultra">Ultraløb, du har kørt (valgfrit)</span><textarea id="ultra" name="ultra_events" rows="3" maxlength="1000" data-ph="su.ultra.ph" placeholder="f.eks. en brevet på 1000 km eller et 24-timers løb"></textarea></label>
+        </div>
+        <div id="mates"></div>
+        <div class="wide adding">
+          <button type="button" class="btn quiet" id="add" data-t="su.add">Tilføj en holdkammerat</button>
+          <p data-t="su.add.hint">Dine holdkammerater kan også tilmelde sig selv senere med samme holdnavn.</p>
+        </div>
+        <label for="message" class="wide"><span data-t="su.msg">Noget, vi skal vide? (valgfrit)</span><textarea id="message" name="message" rows="2" maxlength="1000"></textarea></label>
+        <label for="consent" class="wide check"><input id="consent" name="start_list_consent" type="checkbox" value="Yes" required><span data-t="su.consent">Jeg er indforstået med, at mit navn, hold, land og klub vises på den offentlige startliste. Kun arrangørerne ser min e-mail, telefon og nødkontakt.</span></label>
+        <label for="consent-mates" class="wide check" id="mates-ok" hidden><input id="consent-mates" type="checkbox" required disabled><span data-t="su.consent.mates">Mine holdkammerater har sagt ja til, at jeg tilmelder dem og giver jer deres oplysninger, og at deres navn, hold, land og klub vises på den offentlige startliste.</span></label>
+        <p class="wide privacy"><span data-t="su.privacy">Vi bruger kun oplysningerne til løbet og sletter dem, hvis du beder om det. Sig til nødkontakterne, at I har givet os deres nummer.</span> <span id="store" data-t="su.store" hidden>Oplysningerne gemmes hos Netlify, som driver hjemmesiden for os.</span></p>
+        <p class="wide error" id="error" role="alert" hidden></p>
+        <button class="btn" id="send" data-t="su.send">Send tilmelding</button>
+      </form>
+      <div id="done" tabindex="-1" hidden><h3 id="done-h" data-t="su.done.h">Du er tilmeldt</h3><p id="done-names" hidden></p><p data-t="su.done.p">Vi skriver, når vi ved mere om løbet. Indtil da: kør i ring.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Danmarks største cirkel</p>
+  <p><span data-t="foot.map">Kortdata</span>: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://overturemaps.org">Overture Maps Foundation</a>, <a href="https://www.naturalearthdata.com">Natural Earth</a></p>
+</footer>
+
+<script src="config.js"></script>
+<script src="route-data.js"></script>
+<script src="examples-data.js"></script>
+<script src="taste-data.js"></script>
+<script src="map/route-line.js"></script>
+<script src="english.js"></script>
+<script src="app.js"></script>
+<script src="map.js"></script>
+</body>
+</html>
