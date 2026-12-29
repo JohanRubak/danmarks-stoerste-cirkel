@@ -14,6 +14,8 @@ Siden ligger på https://danmarksstoerstecirkel.dk.
 2. Gem ("Commit changes"). Lidt efter kan du se ændringen på prøveadressen. Tjek den også på telefonen.
 3. Når det skal på den rigtige side: lav en pull request fra `dev` til `main`, lad gerne en af de andre kigge, og tryk "Merge". Vælg "Create a merge commit", ikke "Squash", og slet ikke `dev` bagefter.
 
+Træk aldrig filer ind i Netlify med hånden. Siden bygges kun herfra, og den næste opdatering ville overskrive dem.
+
 Strava-forbindelsen er slået fra på prøveadressen, så den ikke kan røre folks rigtige forbindelser.
 
 **Saml ændringerne, før I merger til `main`.** Netlifys gratis plan giver 300 point om måneden, og hver opdatering af den rigtige side koster 15. Er pointene brugt, lukker siden ned resten af måneden. Opdateringer af `dev` er gratis, men besøg på siden bruger også point.
