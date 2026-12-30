@@ -41,6 +41,7 @@ const ENGLISH = {
   "taste.lead": "Some time in spring 2027 we'll ride Sjællands største cirkel, the largest circle on Zealand, and you can join us. The date isn't set yet.",
   "taste.p": "It's less than half as long as the race, so it may be an easier place to start. The ride begins and ends in Holbæk.",
   "taste.map": "Map of the largest circle on Zealand, from Holbæk",
+  "taste.signup": "Sign up here",
   "know.h": "Good to know",
   "know.date": "Date",
   "know.date.v": "Saturday 25 and Sunday 26 September 2027",

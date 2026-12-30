@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tilmeld dig – Sjællands største cirkel</title>
+<meta name="description" content="Tilmeld dig Sjællands største cirkel, der kører fra Holbæk i foråret 2027.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="signup-page">
+<header class="signup-header">
+  <a href="index.html" data-t="zealand.back">← Tilbage til Danmarks største cirkel</a>
+  <button type="button" id="lang">English</button>
+</header>
+<main>
+  <section class="signup-hero">
+    <h1 data-t="zealand.h">Tilmeld dig til Sjællands største cirkel</h1>
+    <p class="lead" data-t="zealand.lead">Holbæk – Holbæk · Forår 2027 · 214 km</p>
+  </section>
+  <div class="band signup-layout">
+    <div class="signup-map">
+      <svg id="zealand-map" viewBox="-490 -490 980 980" role="img" aria-label="Kort over Sjællands største cirkel fra Holbæk"></svg>
+    </div>
+    <div>
+      <h2 data-t="su.h">Tilmeld dig</h2>
+      <p class="lead" data-t="zealand.p">Tilmeld dig selv eller dit hold til forsmagsløbet på Sjælland.</p>
+      <p id="zealand-preview" class="note" hidden data-t="su.preview">Det her er en forhåndsvisning. Formularen virker, når siden er online.</p>
+      <form name="zealand-team" id="form" method="post" action="/" data-netlify="true" netlify-honeypot="website">
+        <input type="hidden" name="form-name" value="zealand-team">
+        <input type="hidden" name="event" value="Sjællands største cirkel">
+        <p hidden><label>Lad stå tomt <input name="website" tabindex="-1" autocomplete="off"></label></p>
+        <fieldset>
+          <legend data-t="su.mode">Hvordan kører dit hold?</legend>
+          <label class="pick"><input type="radio" name="mode" value="Full circle" id="m1" required><span data-t="su.mode.together">Samlet</span></label>
+          <label class="pick"><input type="radio" name="mode" value="Full circle individually" id="m2"><span data-t="su.mode.individual">Hver for sig</span></label>
+          <label class="pick"><input type="radio" name="mode" value="Relay" id="m3"><span data-t="relay.h">Stafet</span></label>
+          <label class="pick"><input type="radio" name="mode" value="Not sure" id="m4"><span data-t="su.unsure">Ved ikke endnu</span></label>
+          <p class="mode-help wide" id="mode-help" aria-live="polite"></p>
+        </fieldset>
+        <label for="team" class="wide"><span data-t="su.team">Holdnavn</span><input id="team" name="team" required maxlength="80" aria-describedby="team-hint"><small id="team-hint" data-t="su.team.hint">Tilmelder I jer hver for sig, så skriv det præcis ens. Mangler du et hold, så skriv "mangler hold".</small></label>
+        <input type="hidden" name="signed_up_by" value="">
+        <div id="me">
+          <h3 class="wide" data-t="su.you">Dig</h3>
+          <label for="name"><span data-t="su.name">Navn</span><input id="name" name="name" autocomplete="name" required maxlength="100"></label>
+          <label for="email"><span data-t="su.email">E-mail</span><input id="email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
+          <label for="phone"><span data-t="su.phone">Telefon</span><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+45 12 34 56 78" required maxlength="30"></label>
+          <label for="country"><span data-t="su.country">Land</span><input id="country" name="country" autocomplete="country-name" required maxlength="60"></label>
+          <label for="club" class="wide"><span data-t="su.club">Klub (valgfrit)</span><input id="club" name="club" maxlength="100"></label>
+          <h3 class="wide" data-t="su.sos">Nødkontakt</h3>
+          <label for="sos-name"><span data-t="su.sos.name">Navn</span><input id="sos-name" name="emergency_name" autocomplete="off" required maxlength="100"></label>
+          <label for="sos-phone"><span data-t="su.sos.phone">Telefon</span><input id="sos-phone" name="emergency_phone" type="tel" autocomplete="off" placeholder="+45 12 34 56 78" required maxlength="30"></label>
+          <h3 class="wide" data-t="su.exp">Erfaring på cykel</h3>
+          <label for="longest"><span data-t="su.longest">Længste tur (km)</span><input id="longest" name="longest_ride_km" type="number" inputmode="numeric" min="0" max="5000" required></label>
+          <label for="speed"><span data-t="su.speed">Forventet gennemsnitsfart (km/t)</span><input id="speed" name="average_speed_kmh" type="number" inputmode="decimal" min="5" max="60" step="any" required></label>
+          <label for="ultra" class="wide"><span data-t="su.ultra">Ultraløb, du har kørt (valgfrit)</span><textarea id="ultra" name="ultra_events" rows="3" maxlength="1000" placeholder="f.eks. en brevet på 1000 km eller et 24-timers løb"></textarea></label>
+        </div>
+        <div id="mates"></div>
+        <div class="wide adding">
+          <button type="button" class="btn quiet" id="add" data-t="su.add">Tilføj en holdkammerat</button>
+          <p data-t="su.add.hint">Dine holdkammerater kan også tilmelde sig selv senere med samme holdnavn.</p>
+        </div>
+        <label for="message" class="wide"><span data-t="su.msg">Noget, vi skal vide? (valgfrit)</span><textarea id="message" name="message" rows="2" maxlength="1000"></textarea></label>
+        <label for="consent" class="wide check"><input id="consent" name="start_list_consent" type="checkbox" value="Yes" required><span data-t="su.consent">Jeg er indforstået med, at mit navn, hold, land og klub vises på den offentlige startliste. Kun arrangørerne ser min e-mail, telefon og nødkontakt.</span></label>
+        <label for="consent-mates" class="wide check" id="mates-ok" hidden><input id="consent-mates" type="checkbox" disabled><span data-t="su.consent.mates">Mine holdkammerater har sagt ja til, at jeg tilmelder dem og giver jer deres oplysninger, og at deres navn, hold, land og klub vises på den offentlige startliste.</span></label>
+        <p class="wide privacy" data-t="su.privacy">Vi bruger kun oplysningerne til løbet og sletter dem, hvis du beder om det. Sig til nødkontakterne, at I har givet os deres nummer.</p>
+        <p class="wide error" id="error" role="alert" hidden></p>
+        <button class="btn" id="send" data-t="su.send">Send tilmelding</button>
+      </form>
+      <div id="done" tabindex="-1" hidden><h3 data-t="su.done.h">Du er tilmeldt</h3><p data-t="zealand.done">Vi har modtaget din tilmelding til Sjællands største cirkel.</p></div>
+    </div>
+  </div>
+</main>
+<script src="taste-data.js"></script>
+<script src="tilmelding-sjaelland.js"></script>
+</body>
+</html>
