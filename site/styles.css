@@ -135,6 +135,10 @@ textarea{resize:vertical;display:block}
 .pick span{margin:0;padding:11px 15px;box-shadow:inset 0 0 0 1.5px var(--ink);border-radius:6px;font:600 19px/1.2 var(--display);letter-spacing:.02em}
 .pick input:checked+span{background:var(--ink);color:var(--paper)}
 .pick input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.pick span{min-height:44px;display:flex;align-items:center}
+fieldset{gap:10px}
+.mode-help{min-height:44px;margin:2px 0 0;padding-top:8px;color:var(--muted)}
+.mode-error{margin:0;color:var(--red);font-weight:600}
 .privacy{font-size:15px}
 .error{background:var(--surface);color:var(--red);font-weight:600;padding:12px 14px;border-radius:8px}
 #me,#mates{display:contents}

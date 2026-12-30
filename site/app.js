@@ -17,7 +17,19 @@ let lang = 'da';
 try { lang = localStorage.getItem('lang') === 'en' ? 'en' : 'da'; localStorage.setItem('lang', lang); } catch {}   // Cirkelator reads the same choice
 const danish = {};
 all('[data-t]').forEach(e => danish[e.dataset.t] = e.innerHTML);
-Object.assign(danish, { 'hero.see': 'Se løbet', 'su.mate': 'Holdkammerat', 'su.remove': 'Fjern', 'su.done.team': 'I er tilmeldt' });
+Object.assign(danish, {
+  'hero.see': 'Se løbet',
+  'su.mate': 'Holdkammerat',
+  'su.remove': 'Fjern',
+  'su.done.team': 'I er tilmeldt',
+  'su.mode.together': 'Samlet',
+  'su.mode.individual': 'Hver for sig',
+  'su.mode.together.help': 'Alle kører hele cirklen sammen.',
+  'su.mode.individual.help': 'Alle kører hele cirklen i eget tempo.',
+  'su.mode.relay.help': 'I deler cirklen mellem jer.',
+  'su.mode.unsure.help': 'Tilmeld dig nu og hold mulighederne åbne – vi kontakter dig, hvis valget ikke er klart en måned før løbet.',
+  'su.mode.error': 'Vælg, hvordan holdet skal køre.',
+});
 all('[data-ph]').forEach(e => danish[e.dataset.ph] = e.placeholder);
 all('[data-label]').forEach(e => danish[e.dataset.label] = e.ariaLabel);
 
@@ -152,6 +164,18 @@ const seen = new IntersectionObserver(es => {
 seen.observe($('ring'));
 
 // ---- Language ----
+const modeHelp = () => {
+  const chosen = $('form')?.elements.mode?.value;
+  const words = lang === 'da' ? danish : ENGLISH;
+  const keys = {
+    'Full circle': 'su.mode.together.help',
+    'Full circle individually': 'su.mode.individual.help',
+    'Relay': 'su.mode.relay.help',
+    'Not sure': 'su.mode.unsure.help',
+  };
+  if ($('mode-help')) $('mode-help').textContent = keys[chosen] ? words[keys[chosen]] : '';
+  if (chosen && $('mode-error')) { $('mode-error').hidden = true; $('mode-error').textContent = ''; }
+};
 const show = () => {
   document.documentElement.lang = lang;
   all('[data-t]').forEach(e => e.innerHTML = (lang === 'da' ? danish : ENGLISH)[e.dataset.t]);
@@ -166,6 +190,7 @@ const show = () => {
   $('s-climb').textContent = `${num(ROUTE.climb)} m`;
   $('start-time').textContent = CONFIG.startTime || text[lang].tba;
   drawRing(); drawSizes(); ride();
+  modeHelp();
 };
 $('lang').addEventListener('click', () => {
   lang = lang === 'da' ? 'en' : 'da';
@@ -190,6 +215,7 @@ $('maker').hidden = !CONFIG.cirkelatorUrl; $('maker-off').hidden = !!CONFIG.cirk
 // ---- Sign-up (stored by Netlify Forms) ----
 const preview = location.protocol === 'file:' || /claude|localhost|127\.0\.0\.1/.test(location.hostname);
 if (preview && mode === 'netlify') $('preview').hidden = false;
+$('form').querySelectorAll('[name=mode]').forEach(input => input.addEventListener('change', modeHelp));
 // One person can sign up the whole team. Each rider is sent as an entry of their own, so the list has one row per rider.
 const mates = () => [...$('mates').children];
 const field = (rider, name) => rider.querySelector(`[name=${name}]`);
@@ -223,6 +249,13 @@ $('form').addEventListener('submit', async ev => {
   ev.preventDefault();
   const form = ev.target, error = msg => { $('error').textContent = msg; $('error').hidden = !msg; };
   error('');
+  if (!$('form').elements.mode.value) {
+    const words = lang === 'da' ? danish : ENGLISH;
+    $('mode-error').textContent = words['su.mode.error'];
+    $('mode-error').hidden = false;
+    $('form').querySelector('[name=mode]').focus();
+    return;
+  }
   if (preview) return error((lang === 'da' ? danish : ENGLISH)['su.preview']);
   const riders = [$('me'), ...mates()], b = $('send'), name = r => field(r, 'name').value.trim(), by = name(riders[0]);
   const list = rs => new Intl.ListFormat(lang === 'da' ? 'da' : 'en-GB').format(rs.map(name));

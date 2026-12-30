@@ -104,9 +104,9 @@
     <svg id="sizes" viewBox="0 0 570 570" role="img" aria-label="Fire ruter tegnet lige store: 5, 25 og 97 km fra Aarhus og løbet på 529 km. Jo længere rute, jo tættere følger den cirklen."></svg>
     <div>
       <h2 data-t="train.h">Jo større cirkel, jo rundere</h2>
-      <p class="lead" data-t="train.lead">Veje og stier knækker cirka lige meget, uanset hvor langt du skal. På en lille cirkel kan du se hvert eneste knæk. På en stor cirkel forsvinder de næsten.</p>
-      <p data-t="train.p">Her er fire ruter tegnet lige store. En omvej på 200 meter er en sjettedel af diameteren på den mindste. På løbsruten er den tyndere end stregen.</p>
-      <p data-t="train.p2">Vis, at du er den bedste blandt dine venner til at lave cirkler. Begynd med en lille og skæv en, læg den på Strava, og lav en større næste gang. Cirkelator finder ruten til cykel, løb, vandring eller ski.</p>
+      <p class="lead" data-t="train.lead">Veje og stier knækker. Knæk vil optræde forskelligt på en cirkel alt efter dens størrelse. I en lille cirkel kan du se hvert eneste knæk. I en stor cirkel forsvinder de næsten.</p>
+      <p data-t="train.p">Her er fire ruter af forskellig længde, zoomet ind og tegnet lige store. En omvej på 200 meter er en sjettedel af diameteren på den mindste.</p>
+      <p data-t="train.p2">Vis, at du er den bedste blandt dine venner til at lave cirkler. Begynd med en lille og hakket en, læg den på Strava, og lav en større næste gang. Cirkelator finder ruten til cykel, løb, vandring eller ski. Cirkelator virker bedst, hvis vejnettet, stisystemet eller landskabet tillader det.</p>
       <a class="btn" id="maker" hidden data-t="train.btn">Åbn Cirkelator</a>
       <p id="maker-off" class="note" hidden data-t="train.off">Cirkelator er ikke åben på denne side endnu.</p>
     </div>
@@ -158,8 +158,7 @@
     <div>
       <div id="soon" hidden>
         <h2 data-t="su.soon.h">Tilmeldingen åbner snart</h2>
-        <p class="lead" data-t="su.soon.p">Find jeres hold, vælg mellem hele cirklen og stafet, og hold den sidste weekend i september fri.</p>
-        <p data-t="su.soon.form">Formularen viser, hvad vi spørger om. Du kan ikke udfylde den endnu.</p>
+        <p class="lead" data-t="su.soon.p">Lav et hold på mellem 1-4 ryttere, vælg om hele holdet cykler hele cirklen eller om cirklen deles mellem holdets ryttere og cykles som en stafet. Hold den sidste weekend i september fri.</p>
       </div>
       <div id="open" hidden>
         <h2 data-t="su.h">Tilmeld dig</h2>
@@ -171,14 +170,17 @@
       <p id="preview" hidden data-t="su.preview">Det her er en forhåndsvisning. Formularen virker, når siden er online.</p>
     </div>
     <div>
-      <form name="team" id="form" method="post" action="/" data-netlify="true" netlify-honeypot="website" hidden>
+      <form name="team" id="form" method="post" action="/" data-netlify="true" netlify-honeypot="website" novalidate hidden>
         <input type="hidden" name="form-name" value="team">
         <p hidden><label>Lad stå tomt <input name="website" tabindex="-1" autocomplete="off"></label></p>
         <fieldset>
           <legend data-t="su.mode">Hvordan kører dit hold?</legend>
-          <label class="pick"><input type="radio" name="mode" value="Full circle" id="m1" checked><span data-t="full.h">Hele cirklen</span></label>
-          <label class="pick"><input type="radio" name="mode" value="Relay" id="m2"><span data-t="relay.h">Stafet</span></label>
-          <label class="pick"><input type="radio" name="mode" value="Not sure" id="m3"><span data-t="su.unsure">Ved ikke endnu</span></label>
+          <label class="pick"><input type="radio" name="mode" value="Full circle" id="m1" required><span data-t="su.mode.together">Samlet</span></label>
+          <label class="pick"><input type="radio" name="mode" value="Full circle individually" id="m2"><span data-t="su.mode.individual">Hver for sig</span></label>
+          <label class="pick"><input type="radio" name="mode" value="Relay" id="m3"><span data-t="relay.h">Stafet</span></label>
+          <label class="pick"><input type="radio" name="mode" value="Not sure" id="m4"><span data-t="su.unsure">Ved ikke endnu</span></label>
+          <p class="mode-help wide" id="mode-help" aria-live="polite"></p>
+          <p class="mode-error wide" id="mode-error" role="alert" hidden></p>
         </fieldset>
         <label for="team" class="wide"><span data-t="su.team">Holdnavn</span><input id="team" name="team" required maxlength="80" aria-describedby="team-hint"><small id="team-hint" data-t="su.team.hint">Tilmelder I jer hver for sig, så skriv det præcis ens. Mangler du et hold, så skriv "mangler hold".</small></label>
         <input type="hidden" name="signed_up_by" value="">
