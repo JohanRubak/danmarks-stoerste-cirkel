@@ -3,6 +3,8 @@
 Hjemmesiden for cykelløbet, ruteværktøjet Cirkelator og den automatiske Strava-tekst.
 Siden ligger på https://danmarksstoerstecirkel.dk.
 
+Se [ARKITEKTUR.md](ARKITEKTUR.md) for en oversigt over hjemmesidens komponenter og dataflow.
+
 ## De to grene
 
 - **`main`** er den rigtige side. Netlify lægger den på danmarksstoerstecirkel.dk, hver gang den ændres.
@@ -27,6 +29,9 @@ Strava-forbindelsen er slået fra på prøveadressen, så den ikke kan røre fol
 | `site/index.html` | Forsiden på dansk |
 | `site/english.js` | Den engelske tekst. Husk at rette begge sprog |
 | `site/config.js` | Kontaktadresse, starttid, tilmelding åben eller lukket |
+| `site/tilmelding-sjaelland.html` | Tilmelding til Sjællands største cirkel. Teksterne står i `tilmelding-sjaelland.js` |
+| `site/privatliv.html` | Privatlivsteksten på begge sprog |
+| `site/signup.js` | Selve tilmeldingen, fælles for løbet og Sjælland |
 | `site/styles.css` | Farver og udseende |
 | `site/gpx/` | De ruter, folk kan hente |
 | `site/cirkelator/` | Cirkelator. Tekster i `text.js`, indstillinger i `config.js`, ruteberegning i `core.js`, `scout.js` og `tour.js` |
@@ -50,6 +55,18 @@ Når du har ændret i Cirkelator eller Strava-delen: kør `npm ci` første gang 
 ## Hemmeligheder
 
 Strava-nøglerne står kun i Netlifys indstillinger. Læg aldrig nøgler, adgangskoder eller tilmeldinger her. Alle kan læse et offentligt repository, også det, der senere er slettet.
+
+## Tilmeldinger
+
+Tilmeldingerne gemmes i Netlify under **Forms**, med en række for hver rytter: `team` er løbet, og `zealand-team` er Sjællands største cirkel. De kan hentes som CSV. "Form detection" skal være slået til samme sted, og det virker først fra den næste opdatering af siden. Kig også under spam en gang imellem. Luk en tilmelding med `signup` eller `tasteSignup` i `site/config.js`.
+
+I får en mail, når nogen tilmelder sig, uden oplysninger om hvem. Den kommer fra formularen `ny-tilmelding`. Slå kun mailbeskeder til for den i Netlify, ikke for `team` og `zealand-team`, for de mails indeholder alt, også nødkontakter.
+
+Det har vi lovet i `site/privatliv.html`, og det skal gøres i hånden i Netlify, i alle CSV-filer og i mails med oplysninger i:
+
+- Nødkontakter slettes senest 30 dage efter løbet eller turen. For Sjælland er det den 24. maj 2027, og for løbet den 26. oktober 2027.
+- Resten slettes senest et år efter. For Sjælland er det den 24. april 2028, og for løbet den 26. september 2028.
+- På startlisten står der "Anonym" ved alle, hvor `start_list_consent` ikke er `Yes`.
 
 ## Når en rute ændres
 

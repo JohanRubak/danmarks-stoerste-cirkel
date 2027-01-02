@@ -5,19 +5,28 @@ const N = ROUTE.pts.length - 1;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const text = {
   en: { tba: 'To be announced', start: 'Start in Aarhus', finish: 'Finish in Aarhus', near: p => `, near ${p}`, at: h => `${h} into the race`,
-        total: h => `All the way around in ${h}, without stops or ferry waits.`, hour: 'h', race: 'The race', round: s => `${s}% circular`, ferry: 'ferry',
-        fail: "That didn't go through, and nothing was saved. Check your connection and try again.",
-        some: (done, left) => `${done} went through, but not ${left}. Press send again, and we'll only send what is missing.`, sending: 'Sending…' },
+        total: h => `All the way around in ${h}, without stops or ferry waits.`, hour: 'h', race: 'The race', round: s => `${s}% circular`, ferry: 'ferry' },
   da: { tba: 'Kommer senere', start: 'Start i Aarhus', finish: 'Mål i Aarhus', near: p => `, nær ${p}`, at: h => `${h} inde i løbet`,
-        total: h => `Hele vejen rundt på ${h}, uden pauser og ventetid ved færgerne.`, hour: 't', race: 'Løbet', round: s => `${s} % cirkulær`, ferry: 'færge',
-        fail: 'Det gik ikke igennem, og intet blev gemt. Tjek forbindelsen, og prøv igen.',
-        some: (done, left) => `${done} er sendt, men ikke ${left}. Tryk send igen, så sender vi kun det, der mangler.`, sending: 'Sender…' },
+        total: h => `Hele vejen rundt på ${h}, uden pauser og ventetid ved færgerne.`, hour: 't', race: 'Løbet', round: s => `${s} % cirkulær`, ferry: 'færge' },
 };
 let lang = 'da';
 try { lang = localStorage.getItem('lang') === 'en' ? 'en' : 'da'; localStorage.setItem('lang', lang); } catch {}   // Cirkelator reads the same choice
 const danish = {};
 all('[data-t]').forEach(e => danish[e.dataset.t] = e.innerHTML);
-Object.assign(danish, { 'hero.see': 'Se løbet', 'su.mate': 'Holdkammerat', 'su.remove': 'Fjern', 'su.done.team': 'I er tilmeldt' });
+Object.assign(danish, {
+  'hero.see': 'Se løbet',
+  'su.mate': 'Holdkammerat',
+  'su.remove': 'Fjern',
+  'su.done.team': 'I er tilmeldt',
+  'su.speed.team': 'Holdets forventede gennemsnitsfart (km/t)',
+  'su.mode.together': 'Hold',
+  'su.mode.individual': 'Alene',
+  'su.mode.together.help': 'I kører hele cirklen sammen.',
+  'su.mode.individual.help': 'Du kører hele cirklen på egen hånd.',
+  'su.mode.relay.help': 'I deler cirklen mellem jer.',
+  'su.mode.unsure.help': 'Tilmeld dig nu og hold mulighederne åbne – vi kontakter dig, hvis valget ikke er klart en måned før løbet.',
+  'su.mode.error': 'Vælg, hvordan du vil køre.',
+});
 all('[data-ph]').forEach(e => danish[e.dataset.ph] = e.placeholder);
 all('[data-label]').forEach(e => danish[e.dataset.label] = e.ariaLabel);
 
@@ -152,6 +161,17 @@ const seen = new IntersectionObserver(es => {
 seen.observe($('ring'));
 
 // ---- Language ----
+const modeHelp = () => {
+  const chosen = $('form')?.elements.mode?.value;
+  const words = lang === 'da' ? danish : ENGLISH;
+  const keys = {
+    'Team': 'su.mode.together.help',
+    'Alone': 'su.mode.individual.help',
+    'Relay': 'su.mode.relay.help',
+    'Not sure': 'su.mode.unsure.help',
+  };
+  if ($('mode-help')) $('mode-help').textContent = keys[chosen] ? words[keys[chosen]] : '';
+};
 const show = () => {
   document.documentElement.lang = lang;
   all('[data-t]').forEach(e => e.innerHTML = (lang === 'da' ? danish : ENGLISH)[e.dataset.t]);
@@ -166,6 +186,7 @@ const show = () => {
   $('s-climb').textContent = `${num(ROUTE.climb)} m`;
   $('start-time').textContent = CONFIG.startTime || text[lang].tba;
   drawRing(); drawSizes(); ride();
+  modeHelp();
 };
 $('lang').addEventListener('click', () => {
   lang = lang === 'da' ? 'en' : 'da';
@@ -182,6 +203,7 @@ if (CONFIG.contactEmail) all('.mail').forEach(e => {
 });
 if (CONFIG.gpx) $('gpx-file').href = CONFIG.gpx;
 if (CONFIG.tasteGpx) $('taste-file').href = CONFIG.tasteGpx;
+$('taste-signup').hidden = CONFIG.tasteSignup !== 'netlify';
 $('taste-gpx').hidden = !CONFIG.tasteGpx;
 $('gpx').hidden = !CONFIG.gpx; $('gpx-off').hidden = !!CONFIG.gpx;
 if (CONFIG.cirkelatorUrl) for (const e of [$('maker'), ...all('.maker-link')]) e.href = CONFIG.cirkelatorUrl;
@@ -190,67 +212,6 @@ $('maker').hidden = !CONFIG.cirkelatorUrl; $('maker-off').hidden = !!CONFIG.cirk
 // ---- Sign-up (stored by Netlify Forms) ----
 const preview = location.protocol === 'file:' || /claude|localhost|127\.0\.0\.1/.test(location.hostname);
 if (preview && mode === 'netlify') $('preview').hidden = false;
-// One person can sign up the whole team. Each rider is sent as an entry of their own, so the list has one row per rider.
-const mates = () => [...$('mates').children];
-const field = (rider, name) => rider.querySelector(`[name=${name}]`);
-let made = 0;
-const count = () => {
-  mates().forEach((m, i) => m.querySelector('.nr').textContent = i + 2);
-  const any = mates().length > 0;
-  $('mates-ok').hidden = !any; $('consent-mates').disabled = !any;
-  if (!any) $('consent-mates').checked = false;
-};
-$('add').addEventListener('click', () => {
-  const m = document.createElement('div'), id = `mate${++made}`;
-  m.className = 'mate'; m.role = 'group'; m.innerHTML = $('me').innerHTML;
-  m.querySelectorAll('[id]').forEach(e => e.id = `${id}-${e.id}`);
-  m.querySelectorAll('[for]').forEach(e => e.htmlFor = `${id}-${e.htmlFor}`);
-  m.querySelectorAll('input,textarea').forEach(e => { e.autocomplete = 'off'; e.disabled = false; });
-  const h = m.querySelector('h3'), words = lang === 'da' ? danish : ENGLISH;
-  h.id = `${id}-h`; h.removeAttribute('data-t'); m.setAttribute('aria-labelledby', h.id);
-  h.innerHTML = `<span data-t="su.mate">${words['su.mate']}</span> <span class="nr"></span>`;
-  const x = document.createElement('button');
-  x.type = 'button'; x.className = 'remove'; x.id = `${id}-x`; x.dataset.t = 'su.remove'; x.textContent = words['su.remove'];
-  x.setAttribute('aria-labelledby', `${x.id} ${h.id}`);
-  x.addEventListener('click', () => { m.remove(); count(); $('add').focus(); });
-  h.after(x); $('mates').append(m); count();
-  field(m, 'country').value = field($('me'), 'country').value;
-  field(m, 'name').focus();
-});
-
-const sent = new Set();
-$('form').addEventListener('submit', async ev => {
-  ev.preventDefault();
-  const form = ev.target, error = msg => { $('error').textContent = msg; $('error').hidden = !msg; };
-  error('');
-  if (preview) return error((lang === 'da' ? danish : ENGLISH)['su.preview']);
-  const riders = [$('me'), ...mates()], b = $('send'), name = r => field(r, 'name').value.trim(), by = name(riders[0]);
-  const list = rs => new Intl.ListFormat(lang === 'da' ? 'da' : 'en-GB').format(rs.map(name));
-  const shared = ['form-name', 'website', 'mode', 'team'].map(k => [k, form.elements[k].value]);
-  const own = r => [...r.querySelectorAll('[name]')].map(e => [e.name, e.value]);
-  const entries = new Map(riders.map(r => [r, new URLSearchParams([...shared, ...own(r), ...(r === riders[0]
-    ? [['signed_up_by', ''], ['message', $('message').value], ['start_list_consent', 'Yes']]
-    : [['signed_up_by', by], ['start_list_consent', `Confirmed by ${by}`]])]).toString()]));
-  const held = [...form.elements].filter(e => !e.disabled);
-  held.forEach(e => e.disabled = true); b.textContent = text[lang].sending;   // nothing may change while it is being sent
-  try {
-    for (const [r, body] of entries) {
-      if (sent.has(r)) continue;
-      const a = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
-      if (!a.ok) throw a.status;
-      sent.add(r);
-    }
-    const team = riders.length > 1;
-    $('done-h').dataset.t = team ? 'su.done.team' : 'su.done.h';
-    $('done-h').textContent = (lang === 'da' ? danish : ENGLISH)[$('done-h').dataset.t];
-    $('done-names').textContent = list(riders); $('done-names').hidden = !team;
-    form.hidden = true; $('done').hidden = false; $('done').focus();
-  } catch {
-    const done = riders.filter(r => sent.has(r)), fixed = e => done.some(r => r.contains(e)) || (done.length && e.closest('fieldset,[for=team]'));
-    held.forEach(e => e.disabled = !!fixed(e));                               // what was sent can't be changed here any more
-    if (done.length) $('message').disabled = true;
-    error(done.length ? text[lang].some(list(done), list(riders.filter(r => !sent.has(r)))) : text[lang].fail);
-  }
-  b.textContent = (lang === 'da' ? danish : ENGLISH)['su.send'];
-});
+$('form').querySelectorAll('[name=mode]').forEach(input => input.addEventListener('change', modeHelp));
+SIGNUP({ lang: () => lang, word: k => (lang === 'da' ? danish : ENGLISH)[k], preview });
 }

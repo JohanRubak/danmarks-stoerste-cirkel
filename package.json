@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build": "node netlify/build.mjs",
-    "test": "node --test test/core.test.js test/scout.test.js test/tour.test.js test/strava.test.js test/local.test.js test/netlify.test.js"
+    "test": "node --test test/core.test.js test/scout.test.js test/tour.test.js test/strava.test.js test/local.test.js test/netlify.test.js test/signup.test.js"
   },
   "dependencies": {
     "@netlify/blobs": "11.1.15",

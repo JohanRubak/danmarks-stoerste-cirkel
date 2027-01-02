@@ -122,7 +122,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 form,.mate{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 fieldset{grid-column:1/-1;border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 legend{padding:0;margin-bottom:8px;font-weight:600}
-form label{font-weight:600}
+form label{font-weight:600}form .block{display:block}
 form label>span{display:block;margin-bottom:6px}
 .wide{grid-column:1/-1;margin:0}
 form input:not([type=radio],[type=checkbox]),textarea{width:100%;font:400 17px/1.4 var(--body);color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:10px 12px}
@@ -132,6 +132,10 @@ textarea{resize:vertical;display:block}
 .pick span{margin:0;padding:11px 15px;box-shadow:inset 0 0 0 1.5px var(--ink);border-radius:6px;font:600 19px/1.2 var(--display);letter-spacing:.02em}
 .pick input:checked+span{background:var(--ink);color:var(--paper)}
 .pick input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.pick span{min-height:44px;display:flex;align-items:center}
+fieldset{gap:10px}
+.mode-help{min-height:44px;margin:2px 0 0;padding-top:8px;color:var(--muted)}
+.mode-error{margin:0;color:var(--red);font-weight:600}
 .privacy{font-size:15px}
 .error{background:var(--surface);color:var(--red);font-weight:600;padding:12px 14px;border-radius:8px}
 #me,#mates{display:contents}
@@ -152,11 +156,32 @@ form .check span{margin:0;font-weight:400}
 #done:focus{outline:0}
 #done h3{font-size:44px;margin-bottom:12px}
 
+.signup-page{min-height:100svh;background:var(--paper)}
+.signup-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px var(--side);border-bottom:1px solid var(--line)}
+.signup-header a{text-decoration:none;font-weight:600}
+.signup-header button{border:0;background:none;color:inherit;font:15px/1 var(--body);text-decoration:underline;text-underline-offset:3px;min-height:44px;cursor:pointer}
+.signup-hero{padding:clamp(48px,7vw,88px) var(--side);background:var(--sea)}
+.signup-hero h1{font-size:clamp(48px,8vw,92px);text-wrap:balance}
+.signup-hero .lead{margin-top:16px}
+.signup-layout{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,88px);align-items:start}
+.signup-map{position:sticky;top:24px}
+.signup-map svg{overflow:hidden;border-radius:50%;aspect-ratio:1;background:var(--sea)}
+.signup-map svg .land{fill:var(--land);stroke:var(--coast);stroke-width:1}
+.signup-map svg .line{fill:none;stroke:var(--ink);stroke-width:7;stroke-linejoin:round}
+.signup-map svg .perfect{fill:none;stroke:var(--red);stroke-width:4}
+.signup-map svg text{fill:var(--ink);font:600 30px var(--display)}
+.signup-map svg .town{fill:var(--ink)}
+.signup-map svg .dot{fill:var(--red);stroke:var(--land);stroke-width:5}
+
+.text article{max-width:70ch}.text h1{font-size:clamp(44px,7vw,76px);margin-bottom:20px}.text h2{font-size:34px;margin:36px 0 10px}.text ul{margin:0 0 16px;padding-left:20px}.text li{margin-bottom:10px}.text .mail a{font-weight:600}
+
 footer{background:var(--night);color:#e4ebed;font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding:28px var(--side)}
 footer p{margin:0}
 #ask{font-size:19px}.mail a{color:inherit;overflow-wrap:anywhere}#ask a{font-weight:600}
 
 @media(max-width:900px){
+  .signup-layout{grid-template-columns:minmax(0,1fr)}
+  .signup-map{position:static}
   .split{grid-template-columns:minmax(0,1fr)}
   #route .split{gap:0}
   #route .split>div{display:contents}
