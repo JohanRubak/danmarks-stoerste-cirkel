@@ -64,10 +64,9 @@ const SIGNUP = ({ lang, word, preview }) => {
     form.querySelectorAll('input:not([type=radio],[type=checkbox],[type=hidden]),textarea').forEach(e => { if (e.value !== e.value.trim()) e.value = e.value.trim(); });
     if (!form.reportValidity()) return;
     if (preview) return error(word('su.preview'));
-    form.elements.language.value = lang();   // the confirmation is sent in the language the page was read in
     const riders = [$('me'), ...mates()], b = $('send'), name = r => field(r, 'name').value, by = name(riders[0]);
     const list = rs => new Intl.ListFormat(lang() === 'da' ? 'da' : 'en-GB').format(rs.map(name));
-    const shared = ['form-name', 'event', 'language', 'website', 'mode', 'team', 'average_speed_kmh'].filter(k => form.elements[k]).map(k => [k, k === 'team' && alone() ? '' : form.elements[k].value]);
+    const shared = ['form-name', 'event', 'website', 'mode', 'team', 'average_speed_kmh'].filter(k => form.elements[k]).map(k => [k, k === 'team' && alone() ? '' : form.elements[k].value]);
     // The start list is each rider's own choice: no tick means that the list says "Anonym".
     const own = r => [...r.querySelectorAll('[name]')].map(e => [e.name, e.type !== 'checkbox' ? e.value : e.checked ? 'Yes' : 'No, show as Anonym']);
     const entries = new Map(riders.map(r => [r, new URLSearchParams([...shared, ...own(r), ...(r === riders[0]
@@ -82,6 +81,10 @@ const SIGNUP = ({ lang, word, preview }) => {
         if (!a.ok) throw a.status;
         sent.add(r);
       }
+      // The organizers' mail says only that someone signed up, never who. The sign-up is saved whether or not this goes through.
+      const event = form.elements.event?.value || 'Danmarks største cirkel', n = riders.length;
+      const note = { 'form-name': 'ny-tilmelding', subject: `Ny tilmelding til ${event}`, besked: `Der er kommet en ny tilmelding til ${event} med ${n} ${n === 1 ? 'rytter' : 'ryttere'}. Se den i Netlify under Forms.` };
+      fetch('/', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(note).toString() }).catch(() => {});
       const team = riders.length > 1;
       $('done-h').dataset.t = team ? 'su.done.team' : 'su.done.h';
       $('done-h').textContent = word($('done-h').dataset.t);

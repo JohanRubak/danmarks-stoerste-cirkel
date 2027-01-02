@@ -171,7 +171,6 @@
     <div>
       <form name="team" id="form" method="post" action="/" data-netlify="true" netlify-honeypot="website" hidden>
         <input type="hidden" name="form-name" value="team">
-        <input type="hidden" name="language" value="da">
         <p hidden><label>Lad stå tomt <input name="website" tabindex="-1" autocomplete="off"></label></p>
         <fieldset>
           <legend data-t="su.mode">Hvordan vil du køre?</legend>
@@ -222,6 +221,13 @@
   <p>Danmarks største cirkel · <a href="privatliv.html" data-t="foot.privacy">Dine oplysninger</a></p>
   <p><span data-t="foot.map">Kortdata</span>: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://overturemaps.org">Overture Maps Foundation</a>, <a href="https://www.naturalearthdata.com">Natural Earth</a></p>
 </footer>
+
+<!-- Tells the organizers by mail that someone signed up, without any details about them. Filled in by signup.js. -->
+<form name="ny-tilmelding" method="post" action="/" data-netlify="true" hidden>
+  <input type="hidden" name="form-name" value="ny-tilmelding">
+  <input type="hidden" name="subject" data-remove-prefix value="Ny tilmelding">
+  <input type="hidden" name="besked" value="">
+</form>
 
 <script src="config.js"></script>
 <script src="route-data.js"></script>
