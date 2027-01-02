@@ -62,8 +62,8 @@ I får en mail, når nogen tilmelder sig, uden oplysninger om hvem. Den kommer f
 
 Det har vi lovet i `site/privatliv.html`, og det skal gøres i hånden i Netlify, i alle CSV-filer og i mails med oplysninger i:
 
-- Nødkontakter slettes senest 30 dage efter løbet eller turen. For løbet er det den 26. oktober 2027.
-- Resten slettes senest et år efter. For løbet er det den 26. september 2028.
+- Nødkontakter slettes senest 30 dage efter løbet eller turen. For Sjælland er det den 24. maj 2027, og for løbet den 26. oktober 2027.
+- Resten slettes senest et år efter. For Sjælland er det den 24. april 2028, og for løbet den 26. september 2028.
 - På startlisten står der "Anonym" ved alle, hvor `start_list_consent` ikke er `Yes`.
 
 ## Når en rute ændres
