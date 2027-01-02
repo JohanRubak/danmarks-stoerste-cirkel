@@ -28,6 +28,7 @@ Strava-forbindelsen er slået fra på prøveadressen, så den ikke kan røre fol
 | `site/english.js` | Den engelske tekst. Husk at rette begge sprog |
 | `site/config.js` | Kontaktadresse, starttid, tilmelding åben eller lukket |
 | `site/tilmelding-sjaelland.html` | Tilmelding til Sjællands største cirkel. Teksterne står i `tilmelding-sjaelland.js` |
+| `site/privatliv.html` | Privatlivsteksten på begge sprog |
 | `site/signup.js` | Selve tilmeldingen, fælles for løbet og Sjælland |
 | `site/styles.css` | Farver og udseende |
 | `site/gpx/` | De ruter, folk kan hente |
@@ -56,6 +57,12 @@ Strava-nøglerne står kun i Netlifys indstillinger. Læg aldrig nøgler, adgang
 ## Tilmeldinger
 
 Tilmeldingerne gemmes i Netlify under **Forms**, med en række for hver rytter: `team` er løbet, og `zealand-team` er Sjællands største cirkel. De kan hentes som CSV. "Form detection" skal være slået til samme sted, og det virker først fra den næste opdatering af siden. Kig også under spam en gang imellem. Luk en tilmelding med `signup` eller `tasteSignup` i `site/config.js`.
+
+Det har vi lovet i `site/privatliv.html`, og det skal gøres i hånden i Netlify, i indbakken og i alle CSV-filer:
+
+- Nødkontakter slettes senest 30 dage efter løbet eller turen. For løbet er det den 26. oktober 2027.
+- Resten slettes senest et år efter. For løbet er det den 26. september 2028.
+- På startlisten står der "Anonym" ved alle, hvor `start_list_consent` ikke er `Yes`.
 
 ## Når en rute ændres
 

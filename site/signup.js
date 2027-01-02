@@ -67,11 +67,11 @@ const SIGNUP = ({ lang, word, preview }) => {
     const riders = [$('me'), ...mates()], b = $('send'), name = r => field(r, 'name').value, by = name(riders[0]);
     const list = rs => new Intl.ListFormat(lang() === 'da' ? 'da' : 'en-GB').format(rs.map(name));
     const shared = ['form-name', 'event', 'website', 'mode', 'team', 'average_speed_kmh'].filter(k => form.elements[k]).map(k => [k, k === 'team' && alone() ? '' : form.elements[k].value]);
-    const own = r => [...r.querySelectorAll('[name]')].map(e => [e.name, e.value]);
-    const ok = { me: $('consent').checked ? 'Yes' : 'No', mates: $('consent-mates').checked ? `Confirmed by ${by}` : 'No' };
+    // The start list is each rider's own choice: no tick means that the list says "Anonym".
+    const own = r => [...r.querySelectorAll('[name]')].map(e => [e.name, e.type !== 'checkbox' ? e.value : e.checked ? 'Yes' : 'No, show as Anonym']);
     const entries = new Map(riders.map(r => [r, new URLSearchParams([...shared, ...own(r), ...(r === riders[0]
-      ? [['signed_up_by', ''], ['message', $('message').value], ['start_list_consent', ok.me]]
-      : [['signed_up_by', by], ['start_list_consent', ok.mates]])]).toString()]));
+      ? [['signed_up_by', ''], ['message', $('message').value]]
+      : [['signed_up_by', by]])]).toString()]));
     const held = [...form.elements].filter(e => !e.disabled);
     held.forEach(e => e.disabled = true); b.textContent = text[lang()].sending;   // nothing may change while it is being sent
     try {

@@ -180,7 +180,7 @@
           <p class="mode-help wide" id="mode-help" aria-live="polite"></p>
           <p class="mode-error wide" id="mode-error" role="alert" hidden></p>
         </fieldset>
-        <div class="wide" id="team-row"><label for="team"><span data-t="su.team">Holdnavn</span><input id="team" name="team" required maxlength="80" aria-describedby="team-hint"></label><small id="team-hint" data-t="su.team.hint">Tilmelder I jer hver for sig, så skriv det præcis ens. Mangler du et hold, så skriv "mangler hold".</small></div>
+        <div class="wide" id="team-row"><label for="team" class="block"><span data-t="su.team">Holdnavn</span><input id="team" name="team" required maxlength="80" aria-describedby="team-hint"></label><small id="team-hint" data-t="su.team.hint">Tilmelder I jer hver for sig, så skriv det præcis ens. Mangler du et hold, så skriv "mangler hold".</small></div>
         <label for="speed" class="wide"><span data-t="su.speed">Forventet gennemsnitsfart (km/t)</span><input id="speed" name="average_speed_kmh" type="number" inputmode="decimal" min="5" max="60" step="any" required></label>
         <input type="hidden" name="signed_up_by" value="">
         <div id="me">
@@ -196,16 +196,17 @@
         <h3 class="wide" data-t="su.exp">Erfaring på cykel</h3>
         <label for="longest" class="wide"><span data-t="su.longest">Længste tur (km)</span><input id="longest" name="longest_ride_km" type="number" inputmode="numeric" min="0" max="5000" required></label>
         <label for="ultra" class="wide"><span data-t="su.ultra">Ultraløb, du har kørt (valgfrit)</span><textarea id="ultra" name="ultra_events" rows="3" maxlength="1000" data-ph="su.ultra.ph" placeholder="f.eks. en brevet på 1000 km eller et 24-timers løb"></textarea></label>
+        <h3 class="wide" data-t="su.list.h">Startliste</h3>
+        <div class="wide"><label for="list" class="check"><input id="list" name="start_list_consent" type="checkbox" value="Yes"><span data-t="su.list">Vis navn, hold, land og klub på den offentlige startliste (valgfrit)</span></label><small data-t="su.list.hint">Uden flueben står der "Anonym". Du kan altid skifte mening.</small></div>
         </div>
         <div id="mates"></div>
         <div class="wide adding" id="adding">
           <button type="button" class="btn quiet" id="add" data-t="su.add">Tilføj en holdkammerat</button>
           <p data-t="su.add.hint">Dine holdkammerater kan også tilmelde sig selv senere med samme holdnavn.</p>
         </div>
-        <label for="message" class="wide"><span data-t="su.msg">Noget, vi skal vide? (valgfrit)</span><textarea id="message" name="message" rows="2" maxlength="1000"></textarea></label>
-        <label for="consent" class="wide check"><input id="consent" name="start_list_consent" type="checkbox" value="Yes" required><span data-t="su.consent">Jeg er indforstået med, at mit navn, hold, land og klub vises på den offentlige startliste. Kun arrangørerne ser min e-mail, telefon og nødkontakt.</span></label>
-        <label for="consent-mates" class="wide check" id="mates-ok" hidden><input id="consent-mates" type="checkbox" required disabled><span data-t="su.consent.mates">Mine holdkammerater har sagt ja til, at jeg tilmelder dem og giver jer deres oplysninger, og at deres navn, hold, land og klub vises på den offentlige startliste.</span></label>
-        <p class="wide privacy"><span data-t="su.privacy">Vi bruger kun oplysningerne til løbet og sletter dem, hvis du beder om det. Sig til nødkontakterne, at I har givet os deres nummer.</span> <span id="store" data-t="su.store" hidden>Oplysningerne gemmes hos Netlify, som driver hjemmesiden for os.</span></p>
+        <div class="wide"><label for="message" class="block"><span data-t="su.msg">Noget, vi skal vide? (valgfrit)</span><textarea id="message" name="message" rows="2" maxlength="1000"></textarea></label><small data-t="su.msg.hint">Skriv ikke om dit helbred her.</small></div>
+        <label for="consent-mates" class="wide check" id="mates-ok" hidden><input id="consent-mates" type="checkbox" required disabled><span data-t="su.consent.mates">Mine holdkammerater har sagt ja til, at jeg tilmelder dem og giver jer deres oplysninger, og de har selv valgt, om de vil vises på startlisten.</span></label>
+        <p class="wide privacy"><span data-t="su.privacy">Kun arrangørerne ser din e-mail, telefon og nødkontakt. Sig til nødkontakterne og dine holdkammerater, at vi har deres oplysninger.</span> <span id="store" data-t="su.store" hidden>Oplysningerne gemmes hos Netlify, som driver hjemmesiden for os.</span> <a href="privatliv.html" target="_blank" data-t="su.privacy.link">Læs, hvordan vi passer på dine oplysninger, og hvornår vi sletter dem.</a></p>
         <p class="wide error" id="error" role="alert" hidden></p>
         <button class="btn" id="send" data-t="su.send">Send tilmelding</button>
       </form>
@@ -216,7 +217,7 @@
 </main>
 
 <footer>
-  <p>Danmarks største cirkel</p>
+  <p>Danmarks største cirkel · <a href="privatliv.html" data-t="foot.privacy">Dine oplysninger</a></p>
   <p><span data-t="foot.map">Kortdata</span>: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://overturemaps.org">Overture Maps Foundation</a>, <a href="https://www.naturalearthdata.com">Natural Earth</a></p>
 </footer>
 
