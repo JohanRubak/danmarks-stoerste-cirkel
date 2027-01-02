@@ -81,6 +81,10 @@ const SIGNUP = ({ lang, word, preview }) => {
         if (!a.ok) throw a.status;
         sent.add(r);
       }
+      // The organizers' mail says only that someone signed up, never who. The sign-up is saved whether or not this goes through.
+      const event = form.elements.event?.value || 'Danmarks største cirkel', n = riders.length;
+      const note = { 'form-name': 'ny-tilmelding', subject: `Ny tilmelding til ${event}`, besked: `Der er kommet en ny tilmelding til ${event} med ${n} ${n === 1 ? 'rytter' : 'ryttere'}. Se den i Netlify under Forms.` };
+      fetch('/', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(note).toString() }).catch(() => {});
       const team = riders.length > 1;
       $('done-h').dataset.t = team ? 'su.done.team' : 'su.done.h';
       $('done-h').textContent = word($('done-h').dataset.t);
