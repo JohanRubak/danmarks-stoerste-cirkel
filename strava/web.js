@@ -92,14 +92,14 @@ module.exports = function app({ ID, SECRET, PUBLIC, store, wake, Core, words, RA
 
   // ---- one activity ----
   // LINK: the race site, last in the automatic text. An empty LINK leaves it out, if Strava sees it as advertising.
-  // RACELINE: also the race's name and dates above the link, as in the text people copy themselves in Cirkelator.
+  // RACELINE: also the race's name and dates above the link. The text people copy themselves in Cirkelator doesn't have them either.
   const full = d => d.text + (d.link ? (RACELINE ? '\n' : '\n\n') + d.link : '');
   async function describe(me, id, times) {
     const s = await api(me, `/activities/${id}/streams?keys=latlng&key_by_type=true`).catch(e => { if (e.status === 404) return null; throw e; });
     const track = (s?.latlng?.data || []).map(p => [p[1], p[0]]);
     if (track.length < 20 || Core.length(track) < 300) return { why: 'no GPS track' };
     const m = Core.score(track);
-    return { ...m, track, link: LINK(), text: [circleText(me.lang, m.score, 2 * m.radius, times, true), RACELINE && (SIGN ?? '🏁 ' + RACE[me.lang])].filter(Boolean).join('\n\n') };
+    return { ...m, track, link: LINK(), text: [circleText(me.lang, m.score, 2 * m.radius, times), RACELINE && (SIGN ?? '🏁 ' + RACE[me.lang])].filter(Boolean).join('\n\n') };
   }
   async function write(me, x, d) { // x: the activity, just read, so that text added meanwhile by the person or another app is kept
     const now = x.description || '';

@@ -156,7 +156,7 @@
   }
 
   // ---- result ----
-  const caption = () => circleText(lang, result.score, 2 * result.radius, [2, 4, 10][capNo % 3]) + '\n\n🏁 ' + CONFIG.race[lang] + (siteLink ? '\n' + siteLink : '');
+  const caption = () => circleText(lang, result.score, 2 * result.radius, [2, 4, 10][capNo % 3]) + (siteLink ? '\n\n' + siteLink : '');
   function show() {
     if (!result) { $('result').hidden = true; return; }
     const p = result.score * 100, f = t().facts;
