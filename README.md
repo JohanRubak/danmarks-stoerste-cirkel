@@ -3,6 +3,8 @@
 Hjemmesiden for cykelløbet, ruteværktøjet Cirkelator og den automatiske Strava-tekst.
 Siden ligger på https://danmarksstoerstecirkel.dk.
 
+Se [ARKITEKTUR.md](ARKITEKTUR.md) for en oversigt over hjemmesidens komponenter og dataflow.
+
 ## De to grene
 
 - **`main`** er den rigtige side. Netlify lægger den på danmarksstoerstecirkel.dk, hver gang den ændres.
