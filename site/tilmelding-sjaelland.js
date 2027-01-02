@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id);
 const danish = {
   'zealand.back': '← Tilbage til Danmarks største cirkel',
   'zealand.h': 'Tilmeld dig til Sjællands største cirkel',
-  'zealand.lead': 'Holbæk – Holbæk · Forår 2027 · 214 km',
+  'zealand.lead': 'Lørdag den 24. april 2027 kl. 09:00 · Holbæk til Holbæk · 214 km',
   'zealand.p': 'Tilmeld dig selv eller dit hold til forsmagsløbet på Sjælland.',
   'zealand.done': 'Vi har modtaget din tilmelding til Sjællands største cirkel.',
   'su.h': 'Tilmeld dig',
@@ -56,7 +56,7 @@ const danish = {
 const english = {
   'zealand.back': '← Back to the largest circle on Zealand',
   'zealand.h': 'Sign up for Denmark’s largest circle on Zealand',
-  'zealand.lead': 'Holbæk – Holbæk · Spring 2027 · 214 km',
+  'zealand.lead': 'Saturday 24 April 2027, 9:00 · Holbæk to Holbæk · 214 km',
   'zealand.p': 'Sign yourself or your team up for the Zealand preview ride.',
   'zealand.done': 'We have received your sign-up for the largest circle on Zealand.',
   'su.h': 'Sign up',
