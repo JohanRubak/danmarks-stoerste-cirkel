@@ -40,7 +40,8 @@
           <p class="mode-help wide" id="mode-help" aria-live="polite"></p>
           <p class="mode-error wide" id="mode-error" role="alert" hidden></p>
         </fieldset>
-        <label for="team" class="wide" id="team-row"><span data-t="su.team">Holdnavn</span><input id="team" name="team" required maxlength="80" aria-describedby="team-hint"><small id="team-hint" data-t="su.team.hint">Tilmelder I jer hver for sig, så skriv det præcis ens. Mangler du et hold, så skriv "mangler hold".</small></label>
+        <div class="wide" id="team-row"><label for="team"><span data-t="su.team">Holdnavn</span><input id="team" name="team" required maxlength="80" aria-describedby="team-hint"></label><small id="team-hint" data-t="su.team.hint">Tilmelder I jer hver for sig, så skriv det præcis ens. Mangler du et hold, så skriv "mangler hold".</small></div>
+        <label for="speed" class="wide"><span data-t="su.speed">Forventet gennemsnitsfart (km/t)</span><input id="speed" name="average_speed_kmh" type="number" inputmode="decimal" min="5" max="60" step="any" required></label>
         <input type="hidden" name="signed_up_by" value="">
         <div id="me">
           <h3 class="wide" data-t="su.you">Dig</h3>
@@ -50,11 +51,10 @@
           <label for="country"><span data-t="su.country">Land</span><input id="country" name="country" autocomplete="country-name" required maxlength="60"></label>
           <label for="club" class="wide"><span data-t="su.club">Klub (valgfrit)</span><input id="club" name="club" maxlength="100"></label>
           <h3 class="wide" data-t="su.sos">Nødkontakt</h3>
-          <label for="sos-name"><span data-t="su.sos.name">Navn</span><input id="sos-name" name="emergency_name" autocomplete="off" required maxlength="100"></label>
-          <label for="sos-phone"><span data-t="su.sos.phone">Telefon</span><input id="sos-phone" name="emergency_phone" type="tel" autocomplete="off" placeholder="+45 12 34 56 78" required maxlength="30"></label>
+          <label for="sos-name"><span data-t="su.sos.name">Nødkontaktens navn</span><input id="sos-name" name="emergency_name" autocomplete="off" required maxlength="100"></label>
+          <label for="sos-phone"><span data-t="su.sos.phone">Nødkontaktens telefon</span><input id="sos-phone" name="emergency_phone" type="tel" autocomplete="off" placeholder="+45 12 34 56 78" required maxlength="30"></label>
           <h3 class="wide" data-t="su.exp">Erfaring på cykel</h3>
-          <label for="longest"><span data-t="su.longest">Længste tur (km)</span><input id="longest" name="longest_ride_km" type="number" inputmode="numeric" min="0" max="5000" required></label>
-          <label for="speed"><span data-t="su.speed">Forventet gennemsnitsfart (km/t)</span><input id="speed" name="average_speed_kmh" type="number" inputmode="decimal" min="5" max="60" step="any" required></label>
+          <label for="longest" class="wide"><span data-t="su.longest">Længste tur (km)</span><input id="longest" name="longest_ride_km" type="number" inputmode="numeric" min="0" max="5000" required></label>
           <label for="ultra" class="wide"><span data-t="su.ultra">Ultraløb, du har kørt (valgfrit)</span><textarea id="ultra" name="ultra_events" rows="3" maxlength="1000" data-ph="su.ultra.ph" placeholder="f.eks. en brevet på 1000 km eller et 24-timers løb"></textarea></label>
         </div>
         <div id="mates"></div>

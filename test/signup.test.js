@@ -9,6 +9,9 @@ for (const [file, name] of [['index.html', 'team'], ['tilmelding-sjaelland.html'
   A.ok(form.includes(`name="form-name" value="${name}"`));
   for (const f of stored) A.match(form, new RegExp(`<(input|textarea)[^>]* name="${f}"`), f);
   for (const f of needed) A.match(form, new RegExp(`<input[^>]* name="${f}"[^>]* required`), f);
+  // Netlify's mails name each field by its label, so two labels alike would hide one of the answers.
+  const labels = [...form.matchAll(/<label for="([^"]+)"[^>]*>(.*?)<\/label>/g)].map(m => m[2].replace(/<[^>]*>/g, '').trim());
+  A.ok(labels.length > 10); A.equal(new Set(labels).size, labels.length);
   A.match(form, /id="consent-mates"[^>]* required/);
   A.ok(html.indexOf('"signup.js"') > html.indexOf('"config.js"'));
 });

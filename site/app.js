@@ -18,6 +18,7 @@ Object.assign(danish, {
   'su.mate': 'Holdkammerat',
   'su.remove': 'Fjern',
   'su.done.team': 'I er tilmeldt',
+  'su.speed.team': 'Holdets forventede gennemsnitsfart (km/t)',
   'su.mode.together': 'Hold',
   'su.mode.individual': 'Alene',
   'su.mode.together.help': 'I kører hele cirklen sammen.',
