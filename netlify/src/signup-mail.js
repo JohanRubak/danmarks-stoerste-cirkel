@@ -23,7 +23,7 @@ Vil du rette noget eller melde fra, eller kender du ikke noget til tilmeldingen,
 
 Sådan passer vi på dine oplysninger: ${site}/privatliv
 
-Indtil da, kør i ring.
+Be there or be square.
 Johan, Andreas og Kristian
 ${site}`],
   en: (e, mate, site, us) => [`You're signed up for ${e.name}`, `Hi
@@ -38,7 +38,7 @@ If you want to change something or withdraw, or if you know nothing about this, 
 
 How we look after your details: ${site}/privatliv
 
-Until then, go ride in circles.
+Be there or be square.
 Johan, Andreas and Kristian
 ${site}`]
 };
