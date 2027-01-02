@@ -73,11 +73,10 @@ const targetScore = (p, times) => Math.min(99, Math.max(p + 1, Math.round(100 * 
 // The short remark that fits a score in percent.
 const verdictText = (lang, p) => TEXT[lang].verdicts.find(x => Math.round(p) >= x[0])[1];
 
-// The text for Strava: the score, ten dots that show it, and how to do better. Used by the page and by the automatic Strava service,
-// which also puts the remark under the dots (remark = true).
-function circleText(lang, score, diameter, times = 2, remark = false) {
+// The text for Strava: the score, ten dots that show it, the remark, and how to do better. Used by the page and by the automatic Strava service, so both give the same text.
+function circleText(lang, score, diameter, times = 2) {
   const p = Math.round(score * 100), w = TEXT[lang];
-  const v = { p, p2: targetScore(p, times), d: kmsText(lang, diameter), d2: kmsText(lang, diameter * times), bar: '🔴'.repeat(Math.round(p / 10)) + '⚪'.repeat(10 - Math.round(p / 10)) + (remark ? '\n' + verdictText(lang, p) : '') };
+  const v = { p, p2: targetScore(p, times), d: kmsText(lang, diameter), d2: kmsText(lang, diameter * times), bar: '🔴'.repeat(Math.round(p / 10)) + '⚪'.repeat(10 - Math.round(p / 10)) + '\n' + verdictText(lang, p) };
   return '⭕ ' + (p < 5 ? w.capLine : p > 98 ? w.capTop : w.cap).replace(/\{(\w+)\}/g, (_, k) => v[k]);
 }
 
