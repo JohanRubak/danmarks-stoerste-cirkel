@@ -30,6 +30,9 @@ const SIGNUP = ({ lang, word, preview }) => {
     modeError('');
     for (const id of ['team-row', 'mates', 'adding']) $(id).hidden = solo;
     $('team').disabled = solo;
+    // A team gives one speed for all of them, and it is saved with every rider.
+    const speed = form.querySelector('[for=speed] [data-t]');
+    speed.dataset.t = solo ? 'su.speed' : 'su.speed.team'; speed.textContent = word(speed.dataset.t);
     $('mates').querySelectorAll('input,textarea').forEach(e => e.disabled = solo);
     count();
   };
@@ -63,7 +66,7 @@ const SIGNUP = ({ lang, word, preview }) => {
     if (preview) return error(word('su.preview'));
     const riders = [$('me'), ...mates()], b = $('send'), name = r => field(r, 'name').value, by = name(riders[0]);
     const list = rs => new Intl.ListFormat(lang() === 'da' ? 'da' : 'en-GB').format(rs.map(name));
-    const shared = ['form-name', 'event', 'website', 'mode', 'team'].filter(k => form.elements[k]).map(k => [k, form.elements[k].disabled ? '' : form.elements[k].value]);
+    const shared = ['form-name', 'event', 'website', 'mode', 'team', 'average_speed_kmh'].filter(k => form.elements[k]).map(k => [k, k === 'team' && alone() ? '' : form.elements[k].value]);
     const own = r => [...r.querySelectorAll('[name]')].map(e => [e.name, e.value]);
     const ok = { me: $('consent').checked ? 'Yes' : 'No', mates: $('consent-mates').checked ? `Confirmed by ${by}` : 'No' };
     const entries = new Map(riders.map(r => [r, new URLSearchParams([...shared, ...own(r), ...(r === riders[0]
@@ -84,7 +87,7 @@ const SIGNUP = ({ lang, word, preview }) => {
       $('done-names').textContent = list(riders); $('done-names').hidden = !team;
       form.hidden = true; $('done').hidden = false; $('done').focus();
     } catch {
-      const done = riders.filter(r => sent.has(r)), fixed = e => done.some(r => r.contains(e)) || (done.length && e.closest('fieldset,[for=team]'));
+      const done = riders.filter(r => sent.has(r)), fixed = e => done.some(r => r.contains(e)) || (done.length && e.closest('fieldset,[for=team],[for=speed]'));
       held.forEach(e => e.disabled = !!fixed(e));                               // what was sent can't be changed here any more
       if (done.length) $('message').disabled = true;
       error(done.length ? text[lang()].some(list(done), list(riders.filter(r => !sent.has(r)))) : text[lang()].fail);

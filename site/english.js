@@ -90,6 +90,7 @@ const ENGLISH = {
   "su.exp": "Riding experience",
   "su.longest": "Longest ride (km)",
   "su.speed": "Expected average speed (km/h)",
+  "su.speed.team": "Your team's expected average speed (km/h)",
   "su.ultra": "Ultra events you've ridden (optional)",
   "su.ultra.ph": "e.g. a 1000 km brevet, a 24-hour race",
   "su.consent": "I understand that my name, team, country and club will appear on the public start list. Only the organizers see my email, phone and emergency contact.",
