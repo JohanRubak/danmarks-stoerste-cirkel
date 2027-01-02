@@ -13,7 +13,7 @@ const ZEALAND = {
 const TEXT = {
   da: (e, mate, site, us) => [`Du er tilmeldt ${e.name}`, `Hej
 
-${mate ? `En holdkammerat har tilmeldt dig ${e.name}.` : `Tak for din tilmelding til ${e.name}. Den er gået igennem.`}
+${mate ? `En holdkammerat har tilmeldt dig ${e.name}.` : `Tak for din tilmelding til ${e.name}.`}
 
 Dato: ${e.when}
 ${e.where}
@@ -28,7 +28,7 @@ Johan, Andreas og Kristian
 ${site}`],
   en: (e, mate, site, us) => [`You're signed up for ${e.name}`, `Hi
 
-${mate ? `A teammate has signed you up for ${e.name}.` : `Thanks for signing up for ${e.name}. It went through.`}
+${mate ? `A teammate has signed you up for ${e.name}.` : `Thanks for signing up for ${e.name}.`}
 
 Date: ${e.when}
 ${e.where}
