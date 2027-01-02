@@ -7,11 +7,11 @@ const danish = {
   'zealand.done': 'Vi har modtaget din tilmelding til Sjællands største cirkel.',
   'su.h': 'Tilmeld dig',
   'su.preview': 'Det her er en forhåndsvisning. Formularen virker, når siden er online.',
-  'su.mode': 'Hvordan kører dit hold?',
-  'su.mode.together': 'Samlet',
-  'su.mode.individual': 'Hver for sig',
-  'su.mode.together.help': 'Alle kører hele cirklen sammen.',
-  'su.mode.individual.help': 'Alle kører hele cirklen i eget tempo.',
+  'su.mode': 'Hvordan vil du køre?',
+  'su.mode.together': 'Hold',
+  'su.mode.individual': 'Alene',
+  'su.mode.together.help': 'I kører hele cirklen sammen.',
+  'su.mode.individual.help': 'Du kører hele cirklen på egen hånd.',
   'su.mode.relay.help': 'I deler cirklen mellem jer.',
   'su.mode.unsure.help': 'Tilmeld dig nu og hold mulighederne åbne – vi kontakter dig, hvis valget ikke er klart en måned før løbet.',
   'su.unsure': 'Ved ikke endnu',
@@ -31,6 +31,7 @@ const danish = {
   'su.longest': 'Længste tur (km)',
   'su.speed': 'Forventet gennemsnitsfart (km/t)',
   'su.ultra': 'Ultraløb, du har kørt (valgfrit)',
+  'su.ultra.ph': 'f.eks. en brevet på 1000 km eller et 24-timers løb',
   'su.add': 'Tilføj en holdkammerat',
   'su.add.hint': 'Dine holdkammerater kan også tilmelde sig selv senere med samme holdnavn.',
   'su.msg': 'Noget, vi skal vide? (valgfrit)',
@@ -39,6 +40,11 @@ const danish = {
   'su.privacy': 'Vi bruger kun oplysningerne til løbet og sletter dem, hvis du beder om det. Sig til nødkontakterne, at I har givet os deres nummer.',
   'su.send': 'Send tilmelding',
   'su.done.h': 'Du er tilmeldt',
+  'su.done.team': 'I er tilmeldt',
+  'su.closed': 'Tilmeldingen er lukket',
+  'su.ask': 'Er du nysgerrig, eller har du spørgsmål? Skriv til os:',
+  'su.store': 'Oplysningerne gemmes hos Netlify, som driver hjemmesiden for os.',
+  'su.mode.error': 'Vælg, hvordan du vil køre.',
   'su.mate': 'Holdkammerat',
   'su.remove': 'Fjern',
 };
@@ -50,11 +56,11 @@ const english = {
   'zealand.done': 'We have received your sign-up for the largest circle on Zealand.',
   'su.h': 'Sign up',
   'su.preview': 'This is a preview. The form starts working when the site is online.',
-  'su.mode': 'How will your team ride?',
-  'su.mode.together': 'Together',
-  'su.mode.individual': 'On your own',
-  'su.mode.together.help': 'Everyone rides the full circle together.',
-  'su.mode.individual.help': 'Everyone rides the full circle at their own pace.',
+  'su.mode': 'How will you ride?',
+  'su.mode.together': 'Team',
+  'su.mode.individual': 'Alone',
+  'su.mode.together.help': 'You ride the full circle together.',
+  'su.mode.individual.help': 'You ride the full circle by yourself.',
   'su.mode.relay.help': 'You split the circle between you.',
   'su.mode.unsure.help': 'Sign up now and keep your options open — we will contact you if you have not decided one month before the race.',
   'su.unsure': 'Not sure yet',
@@ -74,6 +80,7 @@ const english = {
   'su.longest': 'Longest ride (km)',
   'su.speed': 'Expected average speed (km/h)',
   'su.ultra': 'Ultra events you have ridden (optional)',
+  'su.ultra.ph': 'e.g. a 1000 km brevet, a 24-hour race',
   'su.add': 'Add a teammate',
   'su.add.hint': 'Your teammates can also sign themselves up later with the same team name.',
   'su.msg': 'Anything we should know? (optional)',
@@ -82,6 +89,11 @@ const english = {
   'su.privacy': 'We only use your details for the race and delete them if you ask. Let the emergency contacts know that you gave us their number.',
   'su.send': 'Send sign-up',
   'su.done.h': 'You are signed up',
+  'su.done.team': 'Your team is signed up',
+  'su.closed': 'Sign-up is closed',
+  'su.ask': 'Curious, or got a question? Write to us:',
+  'su.store': 'The details are stored by Netlify, which runs the website for us.',
+  'su.mode.error': 'Choose how you will ride.',
   'su.mate': 'Teammate',
   'su.remove': 'Remove',
 };
@@ -98,13 +110,14 @@ $('zealand-map').innerHTML = `<path class="land" d="${TASTE.land}"/><path class=
 const modeHelp = () => {
   const chosen = $('form').elements.mode.value;
   const words = lang === 'da' ? danish : english;
-  const key = { 'Full circle':'su.mode.together.help', 'Full circle individually':'su.mode.individual.help', 'Relay':'su.mode.relay.help', 'Not sure':'su.mode.unsure.help' }[chosen];
+  const key = { 'Team':'su.mode.together.help', 'Alone':'su.mode.individual.help', 'Relay':'su.mode.relay.help', 'Not sure':'su.mode.unsure.help' }[chosen];
   $('mode-help').textContent = key ? words[key] : '';
 };
 const show = () => {
   document.documentElement.lang = lang;
   const words = lang === 'da' ? danish : english;
   document.querySelectorAll('[data-t]').forEach(e => { if (words[e.dataset.t]) e.textContent = words[e.dataset.t]; });
+  document.querySelectorAll('[data-ph]').forEach(e => e.placeholder = words[e.dataset.ph]);
   $('zealand-map').setAttribute('aria-label', lang === 'da' ? 'Kort over Sjællands største cirkel fra Holbæk' : 'Map of the largest circle on Zealand, from Holbæk');
   $('lang').textContent = lang === 'da' ? 'English' : 'Dansk';
   modeHelp();
@@ -119,54 +132,13 @@ $('form').querySelectorAll('[name=mode]').forEach(input => input.addEventListene
 const preview = location.protocol === 'file:' || /localhost|127\.0\.0\.1/.test(location.hostname);
 if (preview) $('zealand-preview').hidden = false;
 
-let made = 0;
-const countMates = () => {
-  [...$('mates').children].forEach((m,i) => m.querySelector('.nr').textContent = i + 2);
-  const any = $('mates').children.length > 0;
-  $('mates-ok').hidden = !any;
-  $('consent-mates').disabled = !any;
-  if (!any) $('consent-mates').checked = false;
-};
-$('add').addEventListener('click', () => {
-  const m = document.createElement('div'), id = `mate${++made}`;
-  m.className = 'mate';
-  m.innerHTML = $('me').innerHTML;
-  m.querySelectorAll('[id]').forEach(e => e.id = `${id}-${e.id}`);
-  m.querySelectorAll('[for]').forEach(e => e.htmlFor = `${id}-${e.htmlFor}`);
-  m.querySelectorAll('[for]').forEach(e => e.htmlFor = `${id}-${e.htmlFor}`);
-  m.querySelectorAll('input,textarea').forEach(e => { e.autocomplete = 'off'; });
-  const h = m.querySelector('h3');
-  h.id = `${id}-h`;
-  h.innerHTML = `<span>${lang === 'da' ? danish['su.mate'] : english['su.mate']}</span> <span class="nr"></span>`;
-  m.setAttribute('aria-labelledby', h.id);
-  const x = document.createElement('button');
-  x.type = 'button';
-  x.className = 'remove';
-  x.textContent = lang === 'da' ? danish['su.remove'] : english['su.remove'];
-  x.addEventListener('click', () => { m.remove(); countMates(); $('add').focus(); });
-  h.after(x);
-  $('mates').append(m);
-  countMates();
-  m.querySelector('[name=name]').focus();
+// ---- Settings from config.js ----
+if (CONFIG.contactEmail) document.querySelectorAll('.mail').forEach(e => {
+  const a = document.createElement('a');
+  a.href = `mailto:${CONFIG.contactEmail}`; a.textContent = CONFIG.contactEmail; e.append(a);
 });
+$('ask').hidden = !CONFIG.contactEmail;
+if (CONFIG.tasteSignup !== 'netlify') { $('open').hidden = $('form').hidden = true; $('closed').hidden = false; }
 
-$('form').addEventListener('submit', async ev => {
-  ev.preventDefault();
-  if (preview) {
-    $('error').textContent = lang === 'da' ? danish['su.preview'] : english['su.preview'];
-    $('error').hidden = false;
-    return;
-  }
-  const body = new URLSearchParams(new FormData($('form'))).toString();
-  try {
-    const response = await fetch('/', { method: 'POST', headers: {'Content-Type':'application/x-www-form-urlencoded'}, body });
-    if (!response.ok) throw new Error(String(response.status));
-    $('form').hidden = true;
-    $('done').hidden = false;
-    $('done').focus();
-  } catch {
-    $('error').textContent = lang === 'da' ? 'Det gik ikke igennem. Tjek forbindelsen, og prøv igen.' : 'That did not go through. Check your connection and try again.';
-    $('error').hidden = false;
-  }
-});
+SIGNUP({ lang: () => lang, word: k => (lang === 'da' ? danish : english)[k], preview });
 show();

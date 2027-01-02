@@ -21,5 +21,5 @@ export function app() {
   };
   const wake = async names => { const r = await fetch(PUBLIC + '/strava/work', { method: 'POST', headers: { 'x-pass': pass(), 'content-type': 'application/json' }, body: JSON.stringify(names) }); if (!r.ok) console.error('work', r.status); };
   return web({ ID: env.STRAVA_CLIENT_ID, SECRET: env.STRAVA_CLIENT_SECRET, PUBLIC, store, wake, Core, words, RACE: config.CONFIG.race, picture: pictures.picture,
-    LINK: () => env.LINK ?? PUBLIC, RACELINE: env.RACE_LINE === 'yes', OPEN: env.STRAVA_OPEN === 'yes', CONTACT: env.CONTACT_EMAIL || 'johan.a.rubak@gmail.com', WEB: env.STRAVA_WEB, API: env.STRAVA_API });
+    LINK: () => env.LINK ?? PUBLIC, RACELINE: env.RACE_LINE === 'yes', OPEN: env.STRAVA_OPEN === 'yes', CONTACT: env.CONTACT_EMAIL || 'danmarksstoerstecirkel@gmail.com', WEB: env.STRAVA_WEB, API: env.STRAVA_API });
 }

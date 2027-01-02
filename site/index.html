@@ -17,9 +17,6 @@
 <a class="skip" href="#signup" data-t="skip">Gå til tilmelding</a>
 
 <header class="hero" id="top">
-  <div class="hero-footage" aria-hidden="true">
-    <video id="hero-video" autoplay muted playsinline preload="auto" data-clips="videos/three-cyclists-5790076.mp4|videos/three-cyclists-5790078.mp4"></video>
-  </div>
   <svg class="map" id="hero-map" viewBox="-470 -470 940 940" role="img" aria-label="Kort over løbets rute, næsten en perfekt cirkel gennem Jylland"></svg>
   <nav class="bar" aria-label="Menu">
     <span class="links">
@@ -123,7 +120,7 @@
         <div><dd id="t-km"></dd><dt data-t="route.km">rundt</dt></div>
         <div><dd id="t-circ"></dd><dt data-t="route.circ">cirkulær</dt></div>
       </dl>
-      <p><a class="btn" href="tilmelding-sjaelland.html" data-t="taste.signup">Tilmeld dig her</a></p>
+      <p id="taste-signup"><a class="btn" href="tilmelding-sjaelland.html" data-t="taste.signup">Tilmeld dig her</a></p>
       <p id="taste-gpx" hidden><a class="btn" id="taste-file" download data-t="gpx.btn">Hent ruten (GPX)</a></p>
     </div>
     <svg id="taste-map" viewBox="-490 -490 980 980" role="img" data-label="taste.map" aria-label="Kort over Sjællands største cirkel fra Holbæk"></svg>
@@ -171,19 +168,19 @@
       <p id="preview" hidden data-t="su.preview">Det her er en forhåndsvisning. Formularen virker, når siden er online.</p>
     </div>
     <div>
-      <form name="team" id="form" method="post" action="/" data-netlify="true" netlify-honeypot="website" novalidate hidden>
+      <form name="team" id="form" method="post" action="/" data-netlify="true" netlify-honeypot="website" hidden>
         <input type="hidden" name="form-name" value="team">
         <p hidden><label>Lad stå tomt <input name="website" tabindex="-1" autocomplete="off"></label></p>
         <fieldset>
-          <legend data-t="su.mode">Hvordan kører dit hold?</legend>
-          <label class="pick"><input type="radio" name="mode" value="Full circle" id="m1" required><span data-t="su.mode.together">Samlet</span></label>
-          <label class="pick"><input type="radio" name="mode" value="Full circle individually" id="m2"><span data-t="su.mode.individual">Hver for sig</span></label>
+          <legend data-t="su.mode">Hvordan vil du køre?</legend>
+          <label class="pick"><input type="radio" name="mode" value="Team" id="m1" required><span data-t="su.mode.together">Hold</span></label>
+          <label class="pick"><input type="radio" name="mode" value="Alone" id="m2"><span data-t="su.mode.individual">Alene</span></label>
           <label class="pick"><input type="radio" name="mode" value="Relay" id="m3"><span data-t="relay.h">Stafet</span></label>
           <label class="pick"><input type="radio" name="mode" value="Not sure" id="m4"><span data-t="su.unsure">Ved ikke endnu</span></label>
           <p class="mode-help wide" id="mode-help" aria-live="polite"></p>
           <p class="mode-error wide" id="mode-error" role="alert" hidden></p>
         </fieldset>
-        <label for="team" class="wide"><span data-t="su.team">Holdnavn</span><input id="team" name="team" required maxlength="80" aria-describedby="team-hint"><small id="team-hint" data-t="su.team.hint">Tilmelder I jer hver for sig, så skriv det præcis ens. Mangler du et hold, så skriv "mangler hold".</small></label>
+        <label for="team" class="wide" id="team-row"><span data-t="su.team">Holdnavn</span><input id="team" name="team" required maxlength="80" aria-describedby="team-hint"><small id="team-hint" data-t="su.team.hint">Tilmelder I jer hver for sig, så skriv det præcis ens. Mangler du et hold, så skriv "mangler hold".</small></label>
         <input type="hidden" name="signed_up_by" value="">
         <div id="me">
         <h3 class="wide" data-t="su.you">Dig</h3>
@@ -201,7 +198,7 @@
         <label for="ultra" class="wide"><span data-t="su.ultra">Ultraløb, du har kørt (valgfrit)</span><textarea id="ultra" name="ultra_events" rows="3" maxlength="1000" data-ph="su.ultra.ph" placeholder="f.eks. en brevet på 1000 km eller et 24-timers løb"></textarea></label>
         </div>
         <div id="mates"></div>
-        <div class="wide adding">
+        <div class="wide adding" id="adding">
           <button type="button" class="btn quiet" id="add" data-t="su.add">Tilføj en holdkammerat</button>
           <p data-t="su.add.hint">Dine holdkammerater kan også tilmelde sig selv senere med samme holdnavn.</p>
         </div>
@@ -229,8 +226,8 @@
 <script src="taste-data.js"></script>
 <script src="map/route-line.js"></script>
 <script src="english.js"></script>
+<script src="signup.js"></script>
 <script src="app.js"></script>
 <script src="map.js"></script>
-<script src="hero-video.js"></script>
 </body>
 </html>
