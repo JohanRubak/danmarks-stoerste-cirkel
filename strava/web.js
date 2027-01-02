@@ -91,14 +91,15 @@ module.exports = function app({ ID, SECRET, PUBLIC, store, wake, Core, words, RA
   async function forget(id) { for (const k of [...await store.list(`ride/${id}/`), ...await store.list(`todo/${id}/`), ...await store.list(`lock/${id}/`), 'person/' + id]) await store.del(k); }
 
   // ---- one activity ----
-  // RACELINE: the race and its link at the end of the automatic text. Off until Strava has approved more people, since they may see it as advertising.
-  // The text people copy themselves in Cirkelator always has it.
+  // LINK: the race site, last in the automatic text. An empty LINK leaves it out, if Strava sees it as advertising.
+  // RACELINE: also the race's name and dates above the link, as in the text people copy themselves in Cirkelator.
+  const full = d => d.text + (d.link ? (RACELINE ? '\n' : '\n\n') + d.link : '');
   async function describe(me, id, times) {
     const s = await api(me, `/activities/${id}/streams?keys=latlng&key_by_type=true`).catch(e => { if (e.status === 404) return null; throw e; });
     const track = (s?.latlng?.data || []).map(p => [p[1], p[0]]);
     if (track.length < 20 || Core.length(track) < 300) return { why: 'no GPS track' };
     const m = Core.score(track);
-    return { ...m, track, link: RACELINE ? LINK() : '', text: [circleText(me.lang, m.score, 2 * m.radius, times), RACELINE && (SIGN ?? '🏁 ' + RACE[me.lang])].filter(Boolean).join('\n\n') };
+    return { ...m, track, link: LINK(), text: [circleText(me.lang, m.score, 2 * m.radius, times), RACELINE && (SIGN ?? '🏁 ' + RACE[me.lang])].filter(Boolean).join('\n\n') };
   }
   async function write(me, x, d) { // x: the activity, just read, so that text added meanwhile by the person or another app is kept
     const now = x.description || '';
@@ -109,7 +110,7 @@ module.exports = function app({ ID, SECRET, PUBLIC, store, wake, Core, words, RA
     const plain = async done => { await put(d.text); return SEEN.test(await kept()) ? done : 'Strava did not keep the text'; };
     if (!d.link) return plain('text added');
     // Strava has refused descriptions with a web address in them. The text matters most, so then it goes in without the link.
-    try { await put(d.text + '\n' + d.link); } catch (e) { if (e.status !== 400 && e.status !== 422) throw e; return plain('text added, link refused'); }
+    try { await put(full(d)); } catch (e) { if (e.status !== 400 && e.status !== 422) throw e; return plain('text added, link refused'); }
     const after = await kept();
     if (!SEEN.test(after)) return plain('text added, link refused');
     return after.includes(d.link.replace(/^https?:\/\//, '')) ? 'text added' : 'text added, link removed';
@@ -255,7 +256,7 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:var(-
         if (one && one[1] === 'picture') { const b = await drawn(me, one[2]); return b ? new Response(b, { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'private, max-age=3600' } }) : text('', 404); }
         if (one) {
           const id = one[2], x = await own(me, id), d = await describe(me, id), there = SEEN.test(x.description || '');
-          return page(lang, x.name, `${nav(lang, `/strava/ride/${id}?`)}<h1>${d.why ? w.mine : numText(lang, d.score * 100, 0) + (lang === 'da' ? ' %' : '%')}</h1><p>${about(lang, x)}</p><p>${view(id)}</p>${d.why ? `<p>${esc(said(lang, d.why))}</p>` : `<section><p id="text">${esc(d.text + (d.link ? '\n' + d.link : ''))}</p><div class="row">${there ? `<span>✓ ${esc(said(lang, 'already there'))}</span>` : `<form method="post" action="/strava/add"><input type="hidden" name="pick" value="${id}"><button class="go">${w.add}</button></form>`}<button type="button" data-copy="${w.copied}">${w.copy}</button></div></section>
+          return page(lang, x.name, `${nav(lang, `/strava/ride/${id}?`)}<h1>${d.why ? w.mine : numText(lang, d.score * 100, 0) + (lang === 'da' ? ' %' : '%')}</h1><p>${about(lang, x)}</p><p>${view(id)}</p>${d.why ? `<p>${esc(said(lang, d.why))}</p>` : `<section><p id="text">${esc(full(d))}</p><div class="row">${there ? `<span>✓ ${esc(said(lang, 'already there'))}</span>` : `<form method="post" action="/strava/add"><input type="hidden" name="pick" value="${id}"><button class="go">${w.add}</button></form>`}<button type="button" data-copy="${w.copied}">${w.copy}</button></div></section>
 <section><figure class="one"><img src="/strava/picture/${id}.png" alt="${esc(x.name)}" width="1080" height="1350"><div class="row">${saver(lang, id, facts(x).date)}</div></figure></section>`}<p style="margin-top:36px"><a href="/strava/mine">${w.back}</a></p>`);
         }
       } else if (q.method === 'POST') {

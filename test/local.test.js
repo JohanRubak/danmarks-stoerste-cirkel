@@ -25,7 +25,7 @@ test('keys, connect, new rides, late sync, stopped halfway, the link',async t=>{
  await post('/start/keys',{id:'12',secret:'hemmelig'});A.equal(await get('/strava/status'),'{"open":true,"me":false,"link":"https://danmarksstoerstecirkel.dk"}');A.match(await get('/start'),/Klar til at forbinde/);
  A.match(await o.join(),/Du er forbundet[^]*Old &#60;b&#62;/);await wait(async()=>/slået til[^]*Næste gang/.test(await get('/start')));
  // Strava lists by the day ridden. 300 to 302 are older rides that were synced late: one without its track yet, one while Strava is failing.
- acts.push({id:300,day:150.1,d:'Hej'},{id:301,day:150.2,d:'',late:2},{id:302,day:150.3,d:'',busy:1});await wait(()=>has(by(300))&&has(by(301)));A.ok(!has(by(302)));A.match(by(300).d,/^Hej\n\n⭕/);A.doesNotMatch(by(300).d,/2027|https?:/);
+ acts.push({id:300,day:150.1,d:'Hej'},{id:301,day:150.2,d:'',late:2},{id:302,day:150.3,d:'',busy:1});await wait(()=>has(by(300))&&has(by(301)));A.ok(!has(by(302)));A.match(by(300).d,/^Hej\n\n⭕/);A.match(by(300).d,/\n\nhttps:\/\/danmarksstoerstecirkel\.dk$/);A.doesNotMatch(by(300).d,/2027/);
  const again=await o.restart();by(302).busy=0;again();await wait(()=>has(by(302)));A.equal(acts.filter(has).length,3);
  acts.splice(60,1);await new Promise(r=>setTimeout(r,700));A.equal(acts.filter(has).length,3); // a deleted ride moves an old one into view: not new
  A.match(await get('/strava/mine'),/R300[^]*View on Strava/);await post('/strava/add',new URLSearchParams([['pick','208'],['pick','207']]));await wait(()=>has(by(208))&&has(by(207)));A.ok(acts.every(a=>(a.puts||0)<2));
