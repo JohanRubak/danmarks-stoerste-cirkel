@@ -7,6 +7,7 @@
   },
   "dependencies": {
     "@netlify/blobs": "11.1.15",
-    "esbuild": "0.28.2"
+    "esbuild": "0.28.2",
+    "nodemailer": "11.4.1"
   }
 }

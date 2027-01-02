@@ -70,11 +70,15 @@ const kmsText = (lang, metres) => numText(lang, metres / 1000, metres >= 99950 ?
 // circle, as a share of the radius, fell with the diameter to the power 0.15. The logarithm of the score follows it.
 const targetScore = (p, times) => Math.min(99, Math.max(p + 1, Math.round(100 * (p / 100) ** (times ** -.15))));
 
-// The text for Strava: the score, ten dots that show it, and how to do better. Used by the page and by the automatic Strava service.
-function circleText(lang, score, diameter, times = 2) {
+// The short remark that fits a score in percent.
+const verdictText = (lang, p) => TEXT[lang].verdicts.find(x => Math.round(p) >= x[0])[1];
+
+// The text for Strava: the score, ten dots that show it, and how to do better. Used by the page and by the automatic Strava service,
+// which also puts the remark under the dots (remark = true).
+function circleText(lang, score, diameter, times = 2, remark = false) {
   const p = Math.round(score * 100), w = TEXT[lang];
-  const v = { p, p2: targetScore(p, times), d: kmsText(lang, diameter), d2: kmsText(lang, diameter * times), bar: '🔴'.repeat(Math.round(p / 10)) + '⚪'.repeat(10 - Math.round(p / 10)) };
+  const v = { p, p2: targetScore(p, times), d: kmsText(lang, diameter), d2: kmsText(lang, diameter * times), bar: '🔴'.repeat(Math.round(p / 10)) + '⚪'.repeat(10 - Math.round(p / 10)) + (remark ? '\n' + verdictText(lang, p) : '') };
   return '⭕ ' + (p < 5 ? w.capLine : p > 98 ? w.capTop : w.cap).replace(/\{(\w+)\}/g, (_, k) => v[k]);
 }
 
-if (typeof module !== 'undefined') module.exports = { TEXT, circleText, targetScore, numText, kmsText };
+if (typeof module !== 'undefined') module.exports = { TEXT, circleText, verdictText, targetScore, numText, kmsText };
