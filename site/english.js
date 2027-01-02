@@ -39,7 +39,7 @@ const ENGLISH = {
   "train.off": "Cirkelator isn't open on this page yet.",
   "taste.h": "Get a taste of it this spring",
   "taste.lead": "On Saturday 24 April 2027 at 9:00 we'll ride Sjællands største cirkel, the largest circle on Zealand, and you can join us.",
-  "taste.p": "It's less than half as long as the race, so it may be an easier place to start. The ride begins and ends in Holbæk.",
+  "taste.p": "It's less than half as long as the race, so it may be an easier place to start. We meet at the harbour in Holbæk, and the ride ends in Holbæk too.",
   "taste.map": "Map of the largest circle on Zealand, from Holbæk",
   "taste.signup": "Sign up here",
   "know.h": "Good to know",
