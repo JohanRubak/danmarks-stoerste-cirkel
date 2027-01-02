@@ -58,7 +58,9 @@ Strava-nøglerne står kun i Netlifys indstillinger. Læg aldrig nøgler, adgang
 
 Tilmeldingerne gemmes i Netlify under **Forms**, med en række for hver rytter: `team` er løbet, og `zealand-team` er Sjællands største cirkel. De kan hentes som CSV. "Form detection" skal være slået til samme sted, og det virker først fra den næste opdatering af siden. Kig også under spam en gang imellem. Luk en tilmelding med `signup` eller `tasteSignup` i `site/config.js`.
 
-Det har vi lovet i `site/privatliv.html`, og det skal gøres i hånden i Netlify, i indbakken og i alle CSV-filer:
+I får en mail, når nogen tilmelder sig, uden oplysninger om hvem. Den kommer fra formularen `ny-tilmelding`. Slå kun mailbeskeder til for den i Netlify, ikke for `team` og `zealand-team`, for de mails indeholder alt, også nødkontakter.
+
+Det har vi lovet i `site/privatliv.html`, og det skal gøres i hånden i Netlify, i alle CSV-filer og i mails med oplysninger i:
 
 - Nødkontakter slettes senest 30 dage efter løbet eller turen. For løbet er det den 26. oktober 2027.
 - Resten slettes senest et år efter. For løbet er det den 26. september 2028.
