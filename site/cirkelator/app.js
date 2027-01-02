@@ -162,7 +162,7 @@
     const p = result.score * 100, f = t().facts;
     $('result').hidden = false;
     $('pct').textContent = num(p, 0) + (lang === 'da' ? ' %' : '%');
-    $('verdict').textContent = t().verdicts.find(x => p >= x[0])[1];
+    $('verdict').textContent = verdictText(lang, p);
     $('facts').replaceChildren(...[[f.len, kmText(result.length) + ' km'], [f.dia, kmText(2 * result.radius) + ' km'], [f.pi, result.pi ? num(result.pi, 2) : '∞'], [f.up, result.climb == null ? '–' : num(result.climb, 0) + ' m']].map(([a, b]) => {
       const d = document.createElement('div'), x = document.createElement('dt'), y = document.createElement('dd'); x.textContent = a; y.textContent = b; d.append(x, y); return d;
     }));

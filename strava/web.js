@@ -99,7 +99,7 @@ module.exports = function app({ ID, SECRET, PUBLIC, store, wake, Core, words, RA
     const track = (s?.latlng?.data || []).map(p => [p[1], p[0]]);
     if (track.length < 20 || Core.length(track) < 300) return { why: 'no GPS track' };
     const m = Core.score(track);
-    return { ...m, track, link: LINK(), text: [circleText(me.lang, m.score, 2 * m.radius, times), RACELINE && (SIGN ?? '🏁 ' + RACE[me.lang])].filter(Boolean).join('\n\n') };
+    return { ...m, track, link: LINK(), text: [circleText(me.lang, m.score, 2 * m.radius, times, true), RACELINE && (SIGN ?? '🏁 ' + RACE[me.lang])].filter(Boolean).join('\n\n') };
   }
   async function write(me, x, d) { // x: the activity, just read, so that text added meanwhile by the person or another app is kept
     const now = x.description || '';
