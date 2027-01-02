@@ -60,9 +60,9 @@ Strava-nøglerne står kun i Netlifys indstillinger. Læg aldrig nøgler, adgang
 
 Tilmeldingerne gemmes i Netlify under **Forms**, med en række for hver rytter: `team` er løbet, og `zealand-team` er Sjællands største cirkel. De kan hentes som CSV. "Form detection" skal være slået til samme sted, og det virker først fra den næste opdatering af siden. Kig også under spam en gang imellem. Luk en tilmelding med `signup` eller `tasteSignup` i `site/config.js`.
 
-I får en mail, når nogen tilmelder sig, uden oplysninger om hvem. Den kommer fra formularen `ny-tilmelding`. Slå kun mailbeskeder til for den i Netlify, ikke for `team` og `zealand-team`, for de mails indeholder alt, også nødkontakter.
+Når en tilmelding er gemt, sender `netlify/src/signup-mail.js` en bekræftelse til rytteren og en kort besked til jer selv, uden oplysninger om hvem. Begge sendes fra jeres Gmail og kun på den rigtige side. Det kræver en app-adgangskode fra Google i `GMAIL_APP_PASSWORD` i Netlify. Uden den sendes der ingen mails, men tilmeldingerne gemmes stadig. Skifter I adgangskode til Gmail, skal I lave en ny. Ligger en tilmelding i Netlifys spam, sendes der ingen mails. Slå ikke Netlifys egne mailbeskeder til, for de indeholder alt, også nødkontakter.
 
-Det har vi lovet i `site/privatliv.html`, og det skal gøres i hånden i Netlify, i alle CSV-filer og i mails med oplysninger i:
+Det har vi lovet i `site/privatliv.html`, og det skal gøres i hånden i Netlify, i alle CSV-filer og i Gmail, også under sendte mails:
 
 - Nødkontakter slettes senest 30 dage efter løbet eller turen. For Sjælland er det den 24. maj 2027, og for løbet den 26. oktober 2027.
 - Resten slettes senest et år efter. For Sjælland er det den 24. april 2028, og for løbet den 26. september 2028.

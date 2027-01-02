@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const live = !process.env.NETLIFY || process.env.CONTEXT === 'production';
 const here = fileURLToPath(new URL('.', import.meta.url));
 await build({
-  entryPoints: ['strava', 'strava-work', 'strava-tick'].map(f => `${here}src/${f}.mjs`),
+  entryPoints: ['strava', 'strava-work', 'strava-tick', 'signup-mail-event'].map(f => `${here}src/${f}.mjs`),
   outdir: `${here}functions`, outExtension: { '.js': '.mjs' },
   bundle: true, platform: 'node', target: 'node20', format: 'esm', logLevel: 'warning', define: { __LIVE__: String(live) },
   banner: { js: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);" }
