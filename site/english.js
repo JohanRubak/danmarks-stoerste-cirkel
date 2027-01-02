@@ -109,7 +109,7 @@ const ENGLISH = {
   "su.done.team": "Your team is signed up",
   "su.send": "Send sign-up",
   "su.done.h": "You're signed up",
-  "su.done.p": "We'll write when we know more about the race. Be there or be square.",
+  "su.done.p": "We'll write when we know more about the race. You'll get a confirmation by email. Check your spam folder if it doesn't arrive. Be there or be square.",
   "foot.privacy": "Your details",
   "foot.map": "Map data",
   "hero.see": "See the race",
